@@ -237,6 +237,33 @@ footer{border-top:1px solid var(--line)}
 @media (max-width:40rem){.hero-flows .flow{grid-template-columns:minmax(0,1fr)}}
 .hero-top h1{margin:0 0 1rem;line-height:0}
 .hero-top h1 img{height:clamp(72px,12vw,110px);width:auto}
+
+/* כרטיסי מה בניתי: גדולים וברורים + הגדלה בלחיצה */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.shot .im{aspect-ratio:16/10;padding:.4rem}
+.shot .im img{object-fit:contain}
+.shot.phone .im{aspect-ratio:16/10}
+.shot.phone .im img{height:100%;width:auto;padding:.3rem}
+.shot h3{font-size:1.15rem}
+.shot p{font-size:1rem}
+.zoom{all:unset;box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;cursor:zoom-in;position:relative}
+.zoom:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.zoom::after{content:'הגדלה';position:absolute;bottom:.5rem;left:.5rem;background:var(--ink);color:var(--bg);font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;opacity:.85}
+.shot.phone .zoom img{width:auto;height:100%}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1500px);max-height:94vh;width:auto;overflow:visible}
+dialog.lb::backdrop{background:rgba(10,14,22,.82)}
+dialog.lb .box{background:var(--card);border-radius:14px;padding:.6rem;max-height:94vh;overflow:auto}
+dialog.lb img{display:block;max-width:100%;max-height:calc(94vh - 5rem);margin:0 auto;object-fit:contain}
+dialog.lb .cap{padding:.5rem .8rem .2rem;font-weight:700;color:var(--ink)}
+dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.4rem;cursor:pointer;z-index:2}
+@media (max-width:40rem){.grid{grid-template-columns:minmax(0,1fr)}}
+#built .wrap{width:min(100% - 2rem,76rem)}
+.shot .im{position:relative}
+.zoom{position:absolute;inset:0;width:100%;height:100%}
+.zoom img,.shot.phone .zoom img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.shot:not(.phone) .zoom img{width:100%;height:100%}
+.shot.phone .im{aspect-ratio:16/11}
+.shot.phone .zoom img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:96%;max-height:96%}
 </style>
 </head>
 <body>
@@ -565,6 +592,22 @@ if('IntersectionObserver' in window){
   const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});
   document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 }else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+// הגדלת תמונות בלחיצה
+(function(){
+  const dlg=document.createElement('dialog');dlg.className='lb';dlg.setAttribute('aria-label','תמונה מוגדלת');
+  dlg.innerHTML='<button class="x" type="button" aria-label="סגירה">×</button><div class="box"><img alt=""><div class="cap"></div></div>';
+  document.body.appendChild(dlg);
+  const im=dlg.querySelector('img'),cap=dlg.querySelector('.cap');
+  document.querySelectorAll('.shot:not(.empty) .im img').forEach(img=>{
+    const b=document.createElement('button');b.type='button';b.className='zoom';
+    const t=(img.closest('.shot').querySelector('h3')||{}).textContent||'';
+    b.setAttribute('aria-label','הגדלת התמונה: '+t);
+    img.parentNode.insertBefore(b,img);b.appendChild(img);
+    b.addEventListener('click',()=>{im.src=img.currentSrc||img.src;im.alt=img.alt;cap.textContent=t;dlg.showModal()});
+  });
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('x'))dlg.close()});
+})();
 </script>
 </body>
 </html>
