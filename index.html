@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var A=JSON.parse(localStorage.getItem('a11y')||'{}')||{},R=document.documentElement;for(var K in A){if(K==='fs'){if(A.fs)R.classList.add('fs'+A.fs);}else if(A[K])R.classList.add('a-'+K);}}catch(e){}</script>
+<title>שלחתי · פרויקט הגמר · אסתר פרץ</title>
+<meta name="description" content="שלחתי: עוזר אוטומטי לחיפוש עבודה. מוצא משרות, שומר איזו גרסת קורות חיים נשלחה לאן, ומראה את הסטטוס של כל מועמדות. פרויקט גמר בקורס מיישמי AI ואוטומציה.">
+<meta name="theme-color" content="#3B4857">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="שלחתי">
+<meta property="og:title" content="שלחתי · סדר בחיפוש עבודה">
+<meta property="og:description" content="עוזר אוטומטי לחיפוש עבודה: לדעת תמיד למי שלחתם קורות חיים, מתי ואיזו גרסה.">
+<meta property="og:image" content="media/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B4857'/%3E%3Cpath d='M16 34l10 10 22-24' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg2:#F3F5F8; --card:#FFFFFF; --ink:#1B2430; --ink2:#2E3A4A; --muted:#556070; --line:#D5DAE2;
+  --brand:#3B4857; --brand-d:#2A3441; --brand-l:#E6EAF0; --on-brand:#FFFFFF;
+  --shadow:0 1px 2px rgba(27,36,48,.06),0 8px 24px -14px rgba(27,36,48,.22);
+  --font:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --bar:3.5rem; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);font-size:100%;color-scheme:light}
+html.fs1{font-size:112.5%} html.fs2{font-size:125%} html.fs3{font-size:140%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.75;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{color:var(--ink);line-height:1.25;margin:0;font-weight:800}
+p{margin:0 0 1rem}
+a{color:var(--brand-d)}
+img,video{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-4rem;right:1rem;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:200}
+.skip:focus{top:.6rem}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2rem,64rem);margin-inline:auto}
+.kick{font-size:.95rem;font-weight:700;color:var(--brand);margin:0 0 .8rem}
+.note{font-size:.95rem;color:var(--muted)}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;height:var(--bar)}
+.brand{font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:.1rem;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:.4rem .7rem;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink2);white-space:nowrap}
+.links a:hover,.links a.on{background:var(--brand-l);color:var(--ink)}
+.iconbtn{flex:none;width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.iconbtn svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{height:3px}.prog i{display:block;height:100%;width:0;background:var(--ink2)}
+
+/* buttons: primary color only here and in sub-headings */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer}
+.btn:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--brand-d)}
+.btn.ghost:hover{background:var(--brand-l)}
+.btn[aria-disabled=true]{background:var(--bg2);color:var(--muted);border:2px dashed var(--line);cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* hero */
+.hero{padding:clamp(1.8rem,5vw,3.5rem) 0 clamp(1rem,3vw,2rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.hero h1{margin:0 0 1rem;line-height:0}
+.hero h1 img{height:clamp(72px,12vw,110px);width:auto}
+.lead{font-size:1.25rem;margin:0 0 1.2rem;color:var(--ink)}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .9rem;color:var(--muted);font-size:.98rem}
+.meta li+li::before{content:"·";margin-inline-end:.9rem}
+.flow{display:grid;gap:1rem}
+.fh{font-size:1.05rem;color:var(--brand);margin-bottom:.5rem}
+.flow ol{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:.5rem}
+.flow li{display:flex;gap:.8rem;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.flow li b{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink2);color:#fff;font-size:.9rem}
+.flow li strong{display:block;color:var(--ink);line-height:1.35}
+.flow li span{font-size:.93rem;color:var(--muted)}
+
+/* chapters */
+.ch{padding:clamp(1.8rem,4vw,3rem) 0;border-top:1px solid var(--line)}
+.ch .wrap{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem}
+.no{font-size:1.6rem;font-weight:800;color:var(--muted);margin:0;line-height:1.2}
+.ch h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:1rem}
+.pull{font-size:1.3rem;font-weight:600;color:var(--ink);margin-bottom:1rem}
+.sub{font-size:1.2rem;color:var(--brand);margin:1.8rem 0 .8rem}
+.steps{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.steps li{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;display:flex;gap:.8rem}
+.steps li b{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink2);color:#fff}
+.steps li strong{display:block;color:var(--ink)}
+.steps li span{font-size:.97rem;color:var(--ink2)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.98rem}
+th,td{text-align:start;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg2);color:var(--ink);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.todo,.todo{color:var(--muted);font-style:italic}
+
+/* shots */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.shot .im{aspect-ratio:4/3;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.shot .im img{width:100%;height:100%;object-fit:contain}
+.shot.phone .im{background:var(--bg2)}
+.shot.phone .im img{width:auto;height:100%;padding:.6rem}
+.shot.empty .im{border-bottom:2px dashed var(--line);color:var(--muted);font-size:.95rem;text-align:center;padding:1rem}
+.shot .tx{padding:.9rem 1rem 1.1rem}
+.shot h3{font-size:1.05rem;margin-bottom:.3rem}
+.shot p{margin:0;font-size:.95rem;color:var(--ink2)}
+.video{border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:1rem;border:1px solid var(--line)}
+.video video{width:100%;height:100%}
+
+/* lessons + trio */
+.lessons{display:grid;gap:1rem}
+.lesson,.trio>div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem}
+.lesson h3,.trio h3{font-size:1.15rem;margin-bottom:.5rem;color:var(--brand)}
+.lesson p:last-child,.trio p{margin:0}
+.lesson .l{font-weight:700;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+/* appendix: prompts, faq, mail, downloads */
+.prompt,.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem}
+.prompt summary,.faq summary{list-style:none;cursor:pointer;padding:.95rem 1.1rem;display:flex;gap:.8rem;align-items:center;font-weight:700;color:var(--ink)}
+.prompt summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.prompt summary::after,.faq summary::after{content:"+";margin-inline-start:auto;font-size:1.5rem;line-height:1;color:var(--brand);transition:transform .2s}
+.prompt[open] summary::after,.faq[open] summary::after{transform:rotate(45deg)}
+.pn{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink2);color:#fff;font-size:.95rem}
+.pb,.faq .ans{padding:0 1.1rem 1.1rem}
+.pb h4{margin:1rem 0 .3rem;font-size:.92rem;color:var(--brand)}
+.code{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:1rem;white-space:pre-wrap;font-size:.98rem;line-height:1.7}
+.copy{margin-top:.7rem;font:inherit;font-size:.92rem;font-weight:700;padding:.45rem 1rem;border-radius:9px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer}
+.copy:hover{background:var(--brand-l)}
+.faq .ans ul,.faq .ans ol{margin:.3rem 0 0;padding-inline-start:1.3rem}
+.faq .grp{font-size:.78rem;font-weight:700;color:var(--brand)}
+.faqtools{display:flex;gap:.8rem;margin-bottom:1rem}
+.search{flex:1;display:flex;align-items:center;gap:.6rem;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.1rem .9rem}
+.search input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);padding:.6rem 0;outline:none}
+.search:focus-within{border-color:var(--brand)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{font:inherit;font-size:.92rem;font-weight:600;padding:.4rem .9rem;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{padding:1.5rem;text-align:center;color:var(--muted)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mail .subj{padding:.9rem 1.3rem;background:var(--bg2);border-bottom:1px solid var(--line)}
+.mail .body{padding:1.3rem}.mail ul{padding-inline-start:1.2rem}
+.dls{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.dl{display:flex;gap:1rem;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:#fff}
+.dl:hover{background:var(--bg2)}
+.dl .ext{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:10px;background:var(--ink2);color:#fff;font-weight:800;font-size:.75rem}
+.dl b{display:block;line-height:1.3}.dl small{color:var(--muted);font-size:.9rem}
+footer{padding:2rem 0;font-size:.92rem;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+
+/* a11y panel */
+.panel{position:fixed;top:calc(var(--bar) + .5rem);left:1rem;z-index:80;width:min(20rem,calc(100% - 2rem));background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 50px -10px rgba(0,0,0,.35);padding:1rem}
+.panel[hidden]{display:none}
+.panel h2{font-size:1.1rem;margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center}
+.panel .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;gap:.5rem}
+.panel button.t{font:inherit;font-size:.92rem;padding:.45rem .7rem;border-radius:9px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.panel button.t[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+html.a-contrast{--bg:#fff;--bg2:#fff;--ink:#000;--ink2:#000;--muted:#222;--line:#000;--brand:#000;--brand-d:#000;--brand-l:#e8e8e8}
+html.a-gray{filter:grayscale(1)}
+html.a-font body{font-family:Arial,Tahoma,sans-serif}
+html.a-spacing body{letter-spacing:.04em;word-spacing:.12em;line-height:2}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px;font-weight:700}
+html.a-headings h1,html.a-headings h2,html.a-headings h3{background:#FFF3C4;padding:.1em .3em;border-radius:6px}
+html.a-focus :focus-visible{outline:5px solid #E00;outline-offset:4px}
+html.a-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a-cursor,html.a-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2l26 14-11 3-5 11z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 4 2,auto!important}
+.rv{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:56rem){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.bar{justify-content:space-between}}
+@media (max-width:40rem){
+  .ch .wrap{grid-template-columns:minmax(0,1fr);gap:.2rem}.no{font-size:1.1rem}
+  .steps,.grid,.trio,.dls{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.topbar,.panel,.btnrow,.copy{display:none}details{display:block}}
+
+/* ===== חזרה לסגנון הקודם: פלטה חמה, ענבר, מצב כהה ===== */
+:root{
+  --bg:#F7F3EB; --bg2:#EFE8DA; --card:#FFFDF8; --ink:#1E2838; --ink2:#38455A; --muted:#5E6878; --line:#DDD3C0;
+  --brand:#3E4C63; --brand-d:#2C3748; --on-brand:#FFFFFF; --amber:#B07A25; --amber-l:#F6E6C6; --brand-l:#F6E6C6;
+  --shadow:0 1px 2px rgba(30,40,56,.06),0 8px 24px -12px rgba(30,40,56,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not(.a-light){--bg:#141A25; --bg2:#1A2230; --card:#1F2938; --ink:#F2EEE5; --ink2:#D3D8E2; --muted:#9AA5B8; --line:#33405A;
+    --brand:#93A6C6; --brand-d:#C8D3E8; --on-brand:#141A25; --amber:#E4B15A; --amber-l:#3A3020; --brand-l:#3A3020;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5)}
+  :root:not(.a-light) html,html:not(.a-light){color-scheme:dark}
+}
+html.a-contrast{--amber:#7A4A00;--amber-l:#FFF1CF;--brand-l:#FFF1CF;--card:#fff}
+.topbar{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.brand{font-size:1.25rem}
+.links a:hover,.links a.on{background:var(--amber-l);color:var(--ink)}
+.iconbtn,.panel,.search,.chip,.copy,.dl,.btn.ghost,.panel button.t{background:var(--card)}
+.prog i{background:var(--amber)}
+.kick,.eyebrow{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:.02em;color:var(--amber);background:var(--amber-l);padding:.3rem .8rem;border-radius:999px;margin:0 0 1rem}
+.btn{border-radius:12px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri,.btn{color:var(--on-brand)}
+.btn.ghost{color:var(--brand-d)}
+.btn[aria-disabled=true]{color:var(--muted);transform:none}
+.ch{border-top:0}
+section.ch:nth-of-type(even){background:var(--bg2)}
+.no{color:var(--amber)}
+.steps li,.flow li,.lesson,.trio>div,.shot,.tw,.mail,.dl,.faq,.prompt{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.flow li{border-radius:12px}
+.flow li b,.steps li b{background:var(--amber-l);color:var(--amber)}
+.pn,.dl .ext,.chip[aria-pressed=true],.panel button.t[aria-pressed=true]{color:var(--on-brand)}
+.chip[aria-pressed=true]{background:var(--brand)}
+.pn,.dl .ext{background:var(--brand)}
+.lesson,.trio>div{background:var(--card)}
+.lesson h3,.trio h3,.fh,.sub{color:var(--brand-d)}
+.shot .im,.shot.phone .im{background:var(--bg2)}
+.code{background:var(--bg)}
+th{background:var(--bg2)}
+.copy{color:var(--brand-d);border:2px solid var(--brand)}
+.copy:hover,.dl:hover{background:var(--amber-l)}
+.skip{color:var(--bg);background:var(--ink)}
+footer{border-top:1px solid var(--line)}
+@media (max-width:40rem){.ch .wrap{gap:.2rem}}
+
+/* פתיחת האתר: תמונה וקישורים */
+.hero-top{padding:clamp(1.6rem,4vw,3rem) 0 clamp(.5rem,2vw,1rem)}
+.hero-top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.2rem,4vw,3rem);align-items:center}
+.hero-top .hero-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:var(--bg2)}
+.hero-top .hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-top .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:.3rem 0 .8rem}
+.hero-top .tagline{font-size:1.5rem;font-weight:800;color:var(--ink);margin:0 0 1.2rem;line-height:1.3}
+@media (max-width:56rem){.hero-top .wrap{grid-template-columns:minmax(0,1fr)}.hero-top .hero-img{order:-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top">שלחתי</a>
+    <nav class="links" id="links" aria-label="ניווט ראשי">
+      <a href="#problem">הבעיה</a>
+      <a href="#solution">הפתרון</a>
+      <a href="#arch">ארכיטקטורה</a>
+      <a href="#built">מה בניתי</a>
+      <a href="#lessons">תקלות</a>
+      <a href="#resp">אחריות</a>
+      <a href="#live">קישורים</a>
+      <a href="#extras">נספחים</a>
+    </nav>
+    <button class="iconbtn" id="a11yBtn" aria-label="הגדרות נגישות" aria-expanded="false" aria-controls="panel" title="נגישות"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="panel" id="panel" role="dialog" aria-labelledby="pt" hidden>
+  <h2 id="pt">הגדרות נגישות <button class="iconbtn" id="pClose" aria-label="סגירה" style="width:2rem;height:2rem"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="row" role="group" aria-label="גודל טקסט"><span>גודל טקסט</span><span><button class="t" id="fsDown" aria-label="הקטנת טקסט">A−</button> <button class="t" id="fsUp" aria-label="הגדלת טקסט">A+</button></span></div>
+  <div class="tg">
+    <button class="t" data-a="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button class="t" data-a="light" aria-pressed="false">רקע בהיר תמיד</button>
+    <button class="t" data-a="gray" aria-pressed="false">גווני אפור</button>
+    <button class="t" data-a="font" aria-pressed="false">גופן קריא</button>
+    <button class="t" data-a="spacing" aria-pressed="false">ריווח טקסט</button>
+    <button class="t" data-a="links" aria-pressed="false">הדגשת קישורים</button>
+    <button class="t" data-a="headings" aria-pressed="false">הדגשת כותרות</button>
+    <button class="t" data-a="focus" aria-pressed="false">הדגשת מיקוד</button>
+    <button class="t" data-a="still" aria-pressed="false">עצירת אנימציות</button>
+    <button class="t" data-a="cursor" aria-pressed="false">סמן גדול</button>
+  </div>
+  <p style="margin:.8rem 0 0;font-size:.85rem;color:var(--muted)">ההגדרות נשמרות בדפדפן הזה. <button class="t" id="pReset" style="margin-inline-start:.3rem">איפוס</button></p>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- פתיחה: תמונה וקישורים -->
+<section class="hero-top" aria-label="פתיחה">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">פרויקט גמר · קורס מיישמי AI ואוטומציה</span>
+      <p class="tagline">שלחתי. סדר בחיפוש עבודה.</p>
+      <div class="cta">
+        <a class="btn" href="https://pretty-path-career-pro.base44.app" target="_blank" rel="noopener">לאפליקציה</a>
+        <a class="btn ghost" href="https://e-str-cloud.github.io/LandingPage/" target="_blank" rel="noopener">לדף הנחיתה</a>
+      </div>
+      <p class="note">הקישורים נפתחים בחלון חדש.</p>
+    </div>
+    <div class="hero-img"><img src="media/og-image.jpg" width="1200" height="675" alt="אישה צועדת מול בניין משרדים ומחזיקה טלפון, לצד הלוגו של שלחתי: סדר בחיפוש עבודה"></div>
+  </div>
+</section>
+
+<!-- 1. כותרת -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick">שלחתי · פרויקט הגמר בקורס מיישמי AI ואוטומציה</p>
+      <h1><img src="media/shalachti-logo.gif" width="500" height="200" alt="שלחתי · סדר בחיפוש עבודה"><span class="sr">שלחתי</span></h1>
+      <p class="lead">עוזר אוטומטי לחיפוש עבודה: מוצא משרות לפי הפרופיל, ושומר איזו גרסת קורות חיים נשלחה לאן, מתי, ומה הסטטוס.</p>
+      <ul class="meta"><li>אסתר פרץ</li><li>3 בינואר 2027</li><li>פרויקט גמר</li></ul>
+    </div>
+    <div class="flow">
+      <div>
+        <h2 class="fh">המוצר: האפליקציה</h2>
+        <ol aria-label="איך המוצר עובד">
+          <li><b>1</b><div><strong>נרשמים ומגדירים פרופיל</strong><span>מילות מפתח, עיר ורדיוס, והעלאת קורות חיים</span></div></li>
+          <li><b>2</b><div><strong>לוחצים "חיפוש משרות חדש"</strong><span>ומסמנים כל משרה: רלוונטית, נשלח או לא רלוונטית</span></div></li>
+          <li><b>3</b><div><strong>עוקבים אחרי הסטטוס</strong><span>לכל משרה נשמרים גרסת קורות החיים, התאריך והסטטוס</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="fh">דף הנחיתה: למתעניינים</h2>
+        <ol aria-label="איך דף הנחיתה עובד">
+          <li><b>1</b><div><strong>מבקר מגיע לדף</strong><span>ורואה במה האפליקציה עוזרת</span></div></li>
+          <li><b>2</b><div><strong>משאיר שם ואימייל</strong><span>בטופס בדף</span></div></li>
+          <li><b>3</b><div><strong>מקבל עדכונים</strong><span>על האפליקציה</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. הבעיה -->
+<section class="ch" id="problem" aria-labelledby="h1x"><div class="wrap"><p class="no">01</p><div>
+  <h2 id="h1x">הבעיה</h2>
+  <p class="pull">מי שמחפשים עבודה עובדים יום שלם על חיפוש וסידור, ולא על ההחלטות.</p>
+  <p>חיפוש עבודה דורש כניסה ידנית לכמה מקורות בנפרד: גוגל, לינקדאין ואתרי קריירה של חברות שמפרסמות משרות רק אצלן. על כל משרה צריך לבדוק אם היא רלוונטית, להתאים קורות חיים, לשלוח, ולזכור למי שלחתי, מתי, ומה הסטטוס.</p>
+  <p>בלי מערכת מסודרת קל לפספס משרות שמתפרסמות בין החיפושים, לשלוח קורות חיים כפולים לאותה משרה, או לאבד עקבות אחרי מי שכבר ענה. שעה ביום הולכת על חיפוש וסידור.</p>
+</div></div></section>
+
+<!-- 3. הפתרון -->
+<section class="ch" id="solution" aria-labelledby="h2x"><div class="wrap"><p class="no">02</p><div>
+  <h2 id="h2x">הפתרון</h2>
+  <p class="pull">אפליקציה שאוספת משרות מאחורי הקלעים, מציגה כל משרה פעם אחת בלבד, ושומרת את כל מה שנשלח במקום אחד.</p>
+  <ol class="steps" aria-label="איך הפתרון עובד" style="list-style:none">
+    <li><b>1</b><div><strong>איסוף יומי</strong><span>פעם ביום Make אוסף משרות בישראל ממערכות גיוס ומלשוניות Career של חברות, וה-AI דולה מילות מפתח מכל משרה.</span></div></li>
+    <li><b>2</b><div><strong>חיפוש בלחיצה</strong><span>"חיפוש משרות חדש" שולף מהמאגר משרות לפי מילות המפתח, העיר והרדיוס של המשתמש.</span></div></li>
+    <li><b>3</b><div><strong>סימון ושיוך</strong><span>המשתמש מסמן מה רלוונטי, ולמשרה שנשלחה משייך את גרסת קורות החיים.</span></div></li>
+    <li><b>4</b><div><strong>מעקב</strong><span>במסך ניהול משרות מתעדכן הסטטוס: הוגשה, ראיון, נדחה או התקבל.</span></div></li>
+  </ol>
+  <p class="note" style="margin-top:1rem">המדד: חיסכון של כשעה וחצי ביום בניהול התהליך, מהאיתור ועד המעקב.</p>
+</div></div></section>
+
+<!-- 4. ארכיטקטורה -->
+<section class="ch" id="arch" aria-labelledby="h3x"><div class="wrap"><p class="no">03</p><div>
+  <h2 id="h3x">הארכיטקטורה</h2>
+  <p>את הכלים בחרתי לפי השכבה שכל אחד משרת:</p>
+  <div class="tw"><table>
+    <thead><tr><th>שכבה</th><th>כלים</th><th>מה הם עושים</th></tr></thead>
+    <tbody>
+      <tr><td>ממשק</td><td>Base44</td><td>בונה את האפליקציה מהנחיות בשפה חופשית: הרשמה, מסך בית וחיפוש, ניהול קורות חיים וניהול משרות.</td></tr>
+      <tr><td>שיחה</td><td class="todo">יושלם</td><td class="todo">אין עדיין תוכן לשכבה הזו.</td></tr>
+      <tr><td>אוטומציה</td><td>Make</td><td>שלושה תרחישים בתזמון יומי: איסוף משרות, מילות מפתח וכפילויות, והתרעה על תקלה.</td></tr>
+      <tr><td>נתונים</td><td>Supabase</td><td>מאגר המשתמשים, החברות, המשרות, מעקב השליחות וגרסאות קורות החיים, ואחסון קבצים.</td></tr>
+      <tr><td>בינה מלאכותית</td><td>OpenAI</td><td>דולה מילות מפתח מכל משרה, כדי לעזור בהתאמת קורות החיים.</td></tr>
+      <tr><td>תוכן</td><td>Gamma</td><td>המצגת השיווקית. בנוסף נבנו סרטון שיווקי ומייל ללקוח פוטנציאלי.</td></tr>
+      <tr><td>ניתוח</td><td class="todo">יושלם</td><td class="todo">אין עדיין תוכן לשכבה הזו.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:.8rem">שלושת התרחישים ב-Make כותבים ל-Supabase. Base44 מחובר ל-Supabase וקורא משם, ולחיצה על "חיפוש משרות חדש" קוראת מ-Supabase בלבד.</p>
+</div></div></section>
+
+<!-- 5. מה בניתי -->
+<section class="ch" id="built" aria-labelledby="h4x"><div class="wrap"><p class="no">04</p><div>
+  <h2 id="h4x">מה בניתי</h2>
+  <p>תוצר אחד מכל תחנה בדרך. כל התמונות הן מהפרויקט עצמו, והנתונים במסכים הם נתוני הדגמה.</p>
+  <div class="grid">
+    <figure class="shot"><div class="im"><img src="media/spec-tobe.jpg" alt="עמוד מתוך מסמך האפיון: תרשים התהליך אחרי השינוי, בשני שלבים. שלב א׳ מאחורי הקלעים: תזמון יומי ב-Make, איסוף משרות, דליית מילות מפתח, זיהוי כפילויות ועדכון בסיס נתונים. שלב ב׳ של המשתמש: חיפוש משרות חדש, הצגת משרות ובחירת פעולה, שליחה או עדכון סטטוס" loading="lazy"></div><figcaption class="tx"><h3>תרשים התהליך החדש</h3><p>איסוף יומי מאחורי הקלעים, ופעולות המשתמש באפליקציה.</p></figcaption></figure>
+    <figure class="shot"><div class="im"><img src="media/spec-architecture.jpg" alt="עמוד הארכיטקטורה במסמך האפיון: ארבעה כלים, Base44 ממשק, Make לוגיקה, OpenAI מודל שפה ו-Supabase טבלאות נתונים, וטבלאות של תרחישי Make ושל טבלאות Supabase" loading="lazy"></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
+    <figure class="shot"><div class="im"><img src="media/spec-failures.jpg" alt="עמוד מצבי המסך ומה יכול להשתבש במסמך האפיון: טבלה של שגיאה, ממתין והצלחה, וטבלה של שבעה מקרי כשל ומה צריך לקרות בכל אחד" loading="lazy"></div><figcaption class="tx"><h3>מה יכול להשתבש</h3><p>שבעה מקרי כשל, ומה צריך לקרות בכל אחד מהם.</p></figcaption></figure>
+    <figure class="shot phone"><div class="im"><img src="media/screen-login.png" alt="מסך הרשמה והתחברות באפליקציה: בחירה בין טלפון לאימייל, שדה מספר טלפון וכפתור שליחת קוד" loading="lazy"></div><figcaption class="tx"><h3>הרשמה בלי סיסמה</h3><p>קוד חד-פעמי לטלפון או לאימייל.</p></figcaption></figure>
+    <figure class="shot phone"><div class="im"><img src="media/screen-home.png" alt="מסך הבית באפליקציה: כפתור חיפוש מהיר, ארבעה מונים של משרות ומועמדויות, ורשימת משרות" loading="lazy"></div><figcaption class="tx"><h3>מסך הבית</h3><p>חיפוש מהיר, מונים ורשימת משרות לסימון.</p></figcaption></figure>
+    <figure class="shot phone"><div class="im"><img src="media/screen-applications.png" alt="מסך המועמדויות שלי באפליקציה: רשימת משרות עם סטטוסים ראיון, בתהליך, התקבל ונדחה" loading="lazy"></div><figcaption class="tx"><h3>המועמדויות שלי</h3><p>הסטטוס של כל משרה במקום אחד.</p></figcaption></figure>
+    <figure class="shot"><div class="im"><img src="media/deck-benefits.jpg" alt="שקופית מהמצגת השיווקית: לדעת תמיד למי שלחתם קורות חיים, עם שלוש שאלות: מה הסטטוס, מתי ואיזו גרסה" loading="lazy"></div><figcaption class="tx"><h3>המצגת השיווקית</h3><p>עשרה שקפים שנבנו ב-Gamma.</p></figcaption></figure>
+    <figure class="shot empty"><div class="im">צילום מסך של דף הנחיתה יתווסף כאן</div><figcaption class="tx"><h3>דף הנחיתה</h3><p class="todo">משפט אחד יתווסף כאן.</p></figcaption></figure>
+    <figure class="shot empty"><div class="im">צילום מסך של תרחיש Make יתווסף כאן</div><figcaption class="tx"><h3>תרחיש האיסוף ב-Make</h3><p class="todo">משפט אחד יתווסף כאן.</p></figcaption></figure>
+  </div>
+  <h3 class="sub">הסרטון השיווקי</h3>
+  <div class="video"><video controls preload="metadata" poster="media/promo-poster.jpg" playsinline><source src="media/promo.mp4" type="video/mp4">הדפדפן שלכם אינו תומך בנגן וידאו.</video></div>
+</div></div></section>
+
+<!-- 6. תקלות -->
+<section class="ch" id="lessons" aria-labelledby="h5x"><div class="wrap"><p class="no">05</p><div>
+  <h2 id="h5x">תקלות שלמדתי מהן</h2>
+  <div class="lessons">
+    <div class="lesson"><h3>כתובת מייל חסרה</h3>
+      <p>משתמש שהשאיר את שדה המייל ריק עלול להפעיל תהליך שלא יכול להסתיים: אין לאן לשלוח, ואף אחד לא יודע שמשהו חסר.</p>
+      <p class="l">הלקח: חוסמים את השליחה לפני שהתהליך מתחיל, ומסמנים את השדה החסר במקום שבו המשתמש רואה אותו.</p></div>
+    <div class="lesson"><h3>מייל שנשלח פעם שנייה</h3>
+      <p>לחיצה כפולה, או הפעלה חוזרת אחרי תקלה, עלולה לשלוח את אותו מייל פעמיים. בפעם הראשונה הכול נראה תקין, והבעיה מתגלה רק בשנייה.</p>
+      <p class="l">הלקח: בודקים גם מה קורה בפעם השנייה. אחרי לחיצה המסך עובר למצב "ממתין", וכפילויות מזוהות ולא נשמרות פעמיים.</p></div>
+  </div>
+</div></div></section>
+
+<!-- 7. אחריות -->
+<section class="ch" id="resp" aria-labelledby="h6x"><div class="wrap"><p class="no">06</p><div>
+  <h2 id="h6x">אחריות</h2>
+  <div class="trio">
+    <div><h3>נגישות</h3><p>הדף נכתב בעברית מימין לשמאל, עם תפריט נגישות: גודל טקסט, ניגודיות גבוהה, ריווח והדגשת מיקוד. לכל תמונה יש טקסט חלופי.</p></div>
+    <div><h3>פרטיות</h3><p>ההתחברות בקוד חד-פעמי, בלי סיסמה. נתוני המסכים כאן הם נתוני הדגמה, ורשימות עם כתובות מייל לא מפורסמות באתר.</p></div>
+    <div><h3>שקיפות</h3><p>ה-AI דולה מילות מפתח בלבד. המשתמש הוא שמחליט מה רלוונטי ואיזה קובץ קורות חיים לשלוח.</p></div>
+  </div>
+</div></div></section>
+
+<!-- 8. קישורים -->
+<section class="ch" id="live" aria-labelledby="h7x"><div class="wrap"><p class="no">07</p><div>
+  <h2 id="h7x">קישורים</h2>
+  <div class="btnrow">
+    <a class="btn" href="https://e-str-cloud.github.io/LandingPage/" target="_blank" rel="noopener">דף הנחיתה</a>
+    <a class="btn" href="https://pretty-path-career-pro.base44.app" target="_blank" rel="noopener">האפליקציה</a>
+    <a class="btn ghost" aria-disabled="true" role="link">הדוח: יתווסף</a>
+    <a class="btn ghost" href="files/marketing-deck.pptx" download>המצגת</a>
+  </div>
+  <h3 class="sub">מה הייתי משנה</h3>
+  <p class="todo">הפסקה הזו תיכתב כאן.</p>
+</div></div></section>
+
+<!-- נספחים -->
+<section class="ch" id="extras" aria-labelledby="h8x"><div class="wrap"><p class="no">+</p><div>
+  <h2 id="h8x">נספחים</h2>
+
+  <h3 class="sub">המייל ללקוח הפוטנציאלי</h3>
+  <div class="mail">
+    <div class="subj"><b>נושא:</b> סוף לאבד עקבות אחרי קורות החיים ששלחת</div>
+    <div class="body">
+      <p>היי,</p>
+      <p>כמה פעמים קרה ששלחת קורות חיים למשרה, ואחרי כמה ימים כבר לא זכרת אם שלחת אליה בכלל, איזו גרסת קורות חיים שלחת, או מה הסטטוס שלה? בלי מערכת מסודרת, זה קורה כל הזמן, וזה גם מוביל לשליחה כפולה של אותה משרה ולפספוס מעקב אחרי מי שכבר ענה.</p>
+      <p>העוזר האוטומטי שבנינו שם דגש בדיוק על החלק הזה. כל משרה שנשלחת נשמרת עם הפרטים שלה: לאיזו משרה נשלח, איזו גרסת קורות חיים שויכה אליה, מתי זה קרה, ובאיזה שלב את/ה נמצא/ת מולה. המערכת זוכרת בשבילך, ואתה רק מעדכן את הסטטוס כשמשהו משתנה.</p>
+      <p><b>איך זה עובד בפועל:</b></p>
+      <ul>
+        <li>נכנסים לאפליקציה ומגדירים מראש מה מחפשים.</li>
+        <li>לוחצים על "חפש", והמערכת מריצה את החיפוש אוטומטית.</li>
+        <li>כל משרה מוצגת פעם אחת בלבד, ואתם מסמנים מה רלוונטי ומה לא.</li>
+        <li>למשרה ששלחתם אליה קורות חיים, משייכים את הגרסה הרלוונטית.</li>
+        <li>כשחברה חוזרת אליכם, רואים מיד מה שלחתם, למי ומתי.</li>
+      </ul>
+      <p>התוצאה: סוף לתהייה "האם כבר שלחתי לחברה הזו?", וכל מה שנשלח מתועד ומאורגן במקום אחד.</p>
+      <p style="margin:0">מוזמן/ת להתחיל ולראות איך זה עובד עבורך. בברכה</p>
+    </div>
+  </div>
+
+  <h3 class="sub">ספריית ההנחיות</h3>
+  <p>תשע הנחיות שליוו את העבודה, כל אחת עם מה שתוקן בדרך. אפשר להעתיק ולהשתמש.</p>
+  <div id="plist"></div>
+
+  <h3 class="sub" id="faq">שאלות ותשובות: מדריך למשתמש</h3>
+  <div class="faqtools">
+    <label class="search"><span class="sr">חיפוש בשאלות ותשובות</span><input id="fq" type="search" placeholder="חיפוש בשאלות" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא"></div>
+  <div id="flist" aria-live="polite"></div>
+
+  <h3 class="sub" id="files">מסמכים להורדה</h3>
+  <div class="dls">
+    <a class="dl" href="files/stage1-spec.pptx" download><span class="ext">PPTX</span><span><b>שלב 1 · מסמך אפיון</b><small>עוזר אוטומטי בחיפוש עבודה</small></span></a>
+    <a class="dl" href="files/stage2-tools.xlsx" download><span class="ext">XLSX</span><span><b>שלב 2 · בחירת כלים</b><small>כלי ונימוק לכל תהליך</small></span></a>
+    <a class="dl" href="files/stage3-email.docx" download><span class="ext">DOCX</span><span><b>שלב 3 · מייל ללקוח</b><small>המסר השיווקי</small></span></a>
+    <a class="dl" href="files/stage4-smart-assistant.pptx" download><span class="ext">PPTX</span><span><b>שלב 4 · עוזר חכם</b><small>מצגת הפרויקט</small></span></a>
+    <a class="dl" href="files/marketing-deck.pptx" download><span class="ext">PPTX</span><span><b>מצגת שיווקית</b><small>חיפוש עבודה, עם סדר</small></span></a>
+    <a class="dl" href="files/prompt-library.xlsx" download><span class="ext">XLSX</span><span><b>ספריית הנחיות</b><small>תשע הנחיות ומה תוקן</small></span></a>
+    <a class="dl" href="files/user-guide-faq.md" download><span class="ext">MD</span><span><b>שאלות ותשובות</b><small>מדריך למשתמש</small></span></a>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">שלחתי · פרויקט הגמר בקורס מיישמי AI ואוטומציה · אסתר פרץ · 3 בינואר 2027</div></footer>
+
+<script>
+const PROMPTS=[
+{n:"סיכום מסמך אפיון בשלוש שורות",why:"בדיקה מהירה שהמסמך ברור. אם הוא לא מצליח לסכם, המסמך לא ברור מספיק.",t:"קרא את מסמך האפיון המצורף\nסכם בשלוש שורות: מה הבעיה, מה הפתרון, ומה המדד\nבלי כותרות ובלי הקדמה",fix:"אין שינוי בדרך.",out:"שורות ספורות"},
+{n:"רשימת מה יכול להשתבש",why:"מילוי סעיף 6 במסמך האפיון, בפורמט קבוע.",t:"קרא את המסמך המצורף, וכתוב שלוש שורות של “מה יכול להשתבש”\nכל שורה בפורמט: המקרה ← מה צריך לקרות\nדוגמאות:\nחסרה כתובת מייל ← לחסום את השליחה ולהסביר מה חסר, ליד השדה\nהמערכת לא זמינה ← לנסות שוב מאוחר יותר, ולהתריע אם זה חוזר\nעכשיו שלוש שורות לתהליך שבמסמך, באותו פורמט בדיוק",fix:"בלי הדוגמאות התקבלו פסקאות. שתי הדוגמאות הן מה שקבע את הפורמט.",out:"רשימה"},
+{n:"ניתוח תהליך בשלבים",why:"איתור נקודת הכשל והחוסרים במסמך, לפני שממשיכים לבנות.",t:"נתח את התהליך במסמך בשלושה שלבים, שורה אחת לכל שלב:\n1. מה מפעיל את התהליך\n2. איפה הנקודה שהכי סביר שתישבר\n3. ורק אז - מה חסר במסמך כדי לבנות אותו",fix:"בלי המילים “ורק אז” הוא קפץ ישר למסקנה בלי לנתח.",out:"שורות ספורות"},
+{n:"הצעת שיפור מנקודת מבט של מומחה",why:"לקבל זווית מקצועית על התהליך, ולא רק תיאור שלו.",t:"אתה מומחה לאוטומציה עסקית עם עשר שנות ניסיון\nקרא את המסמך והצע שיפור אחד לתהליך - שיפור שחוסך זמן או מונע תקלה\nנמק בשתי שורות",fix:"בלי הגדרת התפקיד ההצעות היו כלליות. עם התפקיד הן נעשו ספציפיות יותר. אפשר להחליף את תחום המומחיות בסוגריים מרובעים.",out:"שורות ספורות"},
+{n:"שיפור הצעה בשלושה סבבים",why:"ליטוש תוצר קיים, בלי לשכתב אותו מאפס.",t:"קח את ההצעה מהתשובה הקודמת, ובצע שלושה שינויים, אחד בכל הודעה:\n1. “הוסף איזה כלי נדרש כדי לבצע את השיפור”\n2. “הוסף מה יכול להשתבש בו”\n3. “קצר את הכל לחמש שורות, בלי לאבד את שני הסעיפים שהוספת”",fix:"בקיצור האחרון הוא איבד את אחד הסעיפים. נוספה ההוראה “בלי לאבד”.",out:"שורות ספורות"},
+{n:"תיקון שגיאות וניסוח במסמך",why:"ניקוי המסמך לפני שבונים עליו תוצרים נוספים.",t:"עבור על מסמך האפיון המצורף\nתקן שגיאות כתיב ותחביר\nסמן משפטים שאינם ברורים, והצע ניסוח חלופי לכל אחד\nאל תשנה את התוכן ואל תוסיף מידע שלא כתוב\nהחזר טבלה: מה כתוב היום · מה ההצעה · למה",fix:"בלי השורה “אל תשנה את התוכן” הוא הוסיף סעיפים שלא התבקשו.",out:"טבלה"},
+{n:"המלצת כלים לפי מסמך אפיון",why:"לבחור כלי לכל שלב בתהליך, מתוך רשימה סגורה ובעדיפות לחינמי.",t:"לכל שלב בתהליך שבמסמך, המלץ על כלי מתוך הרשימה הבאה בלבד:\n[רשימת הכלים]\nלכל כלי: שורה אחת למה דווקא הוא, ומה העלות\nעדיפות מוחלטת לכלים ללא עלות. אם אין חלופה חינמית - ציין זאת\nהחזר טבלה: שלב ; כלי ; נימוק ; עלות",fix:"בלי “מתוך הרשימה הבאה בלבד” הוא הציע כלים שלא נלמדו בקורס. Supabase נוסף ידנית לרשימה ככלי.",out:"טבלה"},
+{n:"מייל ללקוח פוטנציאלי",why:"הצגת הפרויקט למי שעשוי לרצות אותו, אחרי שנבחרו הכלים.",t:"לפי המסמך והטבלה שנתת, נסח מייל מקצועי\nהנמען: [סוג הלקוח] שמתמודד עם [הבעיה]\nהמייל יציג את הבעיה שהפתרון פותר, מה הוא כולל, ומה החיסכון\nחמש עד שבע שורות, טון עסקי ומדוד, בלי שבחים מוגזמים\nאל תציין תהליכים טכניים, רק מנקודת מבט של משתמש\nסיים בשאלה אחת שמזמינה תגובה\nכתוב גם שורת נושא",fix:"בגרסה הראשונה המייל הבטיח חיסכון שלא הופיע במסמך. נוספה בדיקה: “הסר כל מספר שלא מופיע במסמך”. והוגדר שהמייל מיועד למשתמש ולא לטכני.",out:"מייל"},
+{n:"מצגת שיווקית לפי תיק הפרויקט",why:"הפיכת החומר לפורמט שאפשר להציג בפגישה.",t:"לפי המסמך, הטבלה והמייל - בנה מצגת שיווקית קצרה\nחמישה עד שישה שקפים: הבעיה ; הפתרון ; איך זה עובד ; הכלים ; החיסכון ; צעד הבא\nכותרת קצרה ושתיים-שלוש נקודות בכל שקף, בלי פסקאות\nשכל העמודות יהיו בעיצוב אחיד\nהעברית מיושרת לימין, בכיוון RTL\nהחזר קובץ PPTX להורדה",fix:"בלי ההוראה על RTL העברית יצאה הפוכה בחלק מהשקפים, והעיצוב לא היה אחיד. נדרש שינוי ידני של הטקסט.",out:"קובץ"}
+];
+const pl=document.getElementById('plist');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+PROMPTS.forEach((p,i)=>{
+  const d=document.createElement('details');d.className='prompt rv';
+  d.innerHTML=`<summary><span class="pn">${i+1}</span>${esc(p.n)}</summary><div class="pb"><p style="margin:0">${esc(p.why)}</p><h4>הטקסט המלא</h4><div class="code" id="pc${i}">${esc(p.t)}</div><button class="copy" data-i="${i}" type="button">העתקת הפרומפט</button><h4>פורמט הפלט</h4><p style="margin:0">${esc(p.out)}</p><h4>מה תוקן בדרך</h4><p style="margin:0">${esc(p.fix)}</p></div>`;
+  pl.appendChild(d);
+});
+pl.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const t=PROMPTS[+b.dataset.i].t;
+  const done=()=>{b.textContent='הועתק ✓';setTimeout(()=>b.textContent='העתקת הפרומפט',1800)};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('pc'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(_){}});
+});
+
+const FAQ=[
+["הרשמה והתחברות",[
+ ["איך נרשמים לאפליקציה?","<p>נכנסים למסך ההרשמה ומזינים כתובת אימייל או מספר טלפון. תקבלו קוד חד-פעמי שבאמצעותו תאמתו את החשבון ותתחברו.</p>"],
+ ["האם צריך לזכור סיסמה?","<p>לא. ההתחברות מתבצעת באמצעות קוד חד-פעמי שנשלח אליכם.</p>"],
+ ["לא קיבלתי קוד התחברות. מה לעשות?","<ol><li>בדקו שהזנתם כתובת אימייל או מספר טלפון נכונים.</li><li>בדקו אם ההודעה הגיעה לתיקיית דואר הזבל.</li><li>המתינו מעט ובקשו לשלוח קוד חדש.</li></ol>"]]],
+["פרופיל חיפוש",[
+ ["למה צריך להזין מילות מפתח?","<p>מילות המפתח עוזרות למצוא משרות שמתאימות לתחומי העיסוק, לניסיון ולתפקידים שאתם מחפשים. לדוגמה: מנהל פרויקטים, אנליסט נתונים, BI Developer, מנהל תפעול, SQL. ככל שהן מדויקות יותר, התוצאות ממוקדות יותר.</p>"],
+ ["האם אפשר להוסיף כמה מילות מפתח ולשנות אותן?","<p>כן. מומלץ להוסיף כמה מילות מפתח לתפקידים שונים, ואפשר לעדכן, להוסיף או להסיר אותן בכל שלב בפרופיל.</p>"],
+ ["האם חובה להזין כתובת מגורים?","<p>לא. הזנת מיקום היא אופציונלית. אם תזינו, אפשר למקד את החיפוש למשרות באזור המגורים.</p>"]]],
+["קורות חיים",[
+ ["האם אפשר להעלות יותר מקובץ קורות חיים אחד?","<p>כן. אפשר להעלות כמה גרסאות ולשמור כל אחת בנפרד, למשל קורות חיים לתפקידי ניהול, לתפקידי BI ולתפקידי אנליזה.</p>"],
+ ["למה כדאי לשמור כמה גרסאות?","<p>לא כל משרה דורשת את אותם הדגשים. כמה גרסאות מאפשרות לבחור את הקובץ המתאים ביותר לכל משרה.</p>"],
+ ["אפשר לתת שם לכל גרסה ולעדכן קבצים שהועלו?","<p>כן. מומלץ לתת לכל קובץ שם ברור, ואפשר לנהל ולעדכן את הגרסאות.</p>"],
+ ["איך אדע איזה קובץ קורות חיים שלחתי למשרה מסוימת?","<p>כשמקשרים גרסה למשרה, הקשר נשמר, ואפשר לחזור ולבדוק באיזו גרסה השתמשתם.</p>"]]],
+["חיפוש משרות",[
+ ["איך מחפשים משרות?","<p>אחרי שהגדרתם מילות מפתח בפרופיל, נכנסים למסך חיפוש המשרות ולוחצים על חיפוש. מוצגות משרות רלוונטיות לפי ההגדרות שלכם.</p>"],
+ ["האם צריך לבצע חיפוש מחדש בכל פעם?","<p>כן. כדי לקבל תוצאות מעודכנות מומלץ להפעיל חיפוש מחדש.</p>"],
+ ["האם כל המשרות שמופיעות מתאימות לי?","<p>לא בהכרח. החיפוש מתבסס על מילות המפתח, ולכן חשוב לבדוק את תיאור התפקיד והדרישות לפני שמחליטים.</p>"],
+ ["מצאתי משרה מעניינת. מה עושים עכשיו?","<p>מסמנים אותה כרלוונטית ומוסיפים אותה לניהול המשרות, כדי לעקוב אחרי המשך התהליך.</p>"],
+ ["מה קורה אם משרה אינה מתאימה? האם סימון מוחק אותה?","<p>מסמנים אותה כלא רלוונטית. הסימון נועד לסנן, אינו מחיקה לצמיתות, וניתן לשנות אותו בהמשך.</p>"],
+ ["איך מגיעים להגשת מועמדות?","<p>בפרטי המשרה יש קישור למקור הפרסום, ומשם ממשיכים להגשה.</p>"]]],
+["ניהול מועמדויות",[
+ ["למה כדאי להוסיף משרה לניהול?","<p>כדי שלא תאבדו מעקב אחרי משרות שפניתם אליהן, מועמדויות שהגשתם וראיונות שנקבעו.</p>"],
+ ["אילו סטטוסים אפשר להגדיר?","<ul><li><b>טרם הוגש</b> – המשרה מעניינת, עדיין לא הגשתם.</li><li><b>הוגש</b> – שלחתם מועמדות.</li><li><b>זימון לראיון</b> – קיבלתם הזמנה.</li><li><b>נדחה</b> – קיבלתם תשובה שלילית.</li><li><b>התקבל</b> – התקבלתם לתפקיד.</li><li><b>רלוונטי</b> – רוצים לשמור את המשרה.</li><li><b>לא רלוונטי</b> – המשרה אינה מתאימה.</li></ul>"],
+ ["אפשר לשנות סטטוס?","<p>כן, בכל שלב בהתאם להתקדמות תהליך הגיוס.</p>"],
+ ["איזה מידע נוסף אפשר לשמור על כל משרה?","<ul><li>תאריך הגשת מועמדות.</li><li>שם איש קשר.</li><li>תאריך יעד למעקב.</li><li>שכר שהוצע או צוין.</li><li>הערות אישיות, למשל שם המגייסת, פרטי שיחה ושאלות לראיון.</li></ul>"],
+ ["איך אדע למי כבר שלחתי קורות חיים?","<p>ברשימת המשרות המנוהלות והסטטוסים שלהן רואים אילו ממתינות להגשה ואילו כבר בתהליך.</p>"]]],
+["טיפים",[
+ ["איך לשפר את תוצאות החיפוש?","<ul><li>השתמשו במילות מפתח שונות לתפקיד המבוקש.</li><li>כללו שמות תפקידים בעברית ובאנגלית.</li><li>עדכנו את מילות החיפוש כשמשנים כיוון מקצועי.</li><li>בדקו את התוצאות באופן שוטף.</li></ul>"],
+ ["איך לא לפספס הזדמנויות?","<p>מומלץ להיכנס לאפליקציה באופן קבוע, לבדוק משרות חדשות ולעדכן את מצב המועמדויות.</p>"],
+ ["איך להתכונן לראיון עבודה?","<p>השתמשו בפרטי המשרה ובהערות ששמרתם כדי לרכז את דרישות התפקיד, פרטי איש הקשר והמידע החשוב לקראת הראיון.</p>"]]],
+["עזרה",[
+ ["צריכים עזרה?","<p>אם נתקלתם בבעיה או שיש שאלה שלא מצאתם לה תשובה, אפשר לפנות לתמיכה דרך ערוץ יצירת הקשר של האפליקציה. בהצלחה במציאת התפקיד הבא!</p>"]]]
+];
+const flist=document.getElementById('flist'),chips=document.getElementById('chips'),fq=document.getElementById('fq');
+let grp='הכל';
+['הכל',...FAQ.map(g=>g[0])].forEach(g=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=g;b.setAttribute('aria-pressed',g==='הכל');b.onclick=()=>{grp=g;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));renderF()};chips.appendChild(b)});
+const plain=h=>h.replace(/<[^>]+>/g,' ');
+function renderF(){
+  const q=fq.value.trim().toLowerCase();let n=0;flist.innerHTML='';
+  FAQ.forEach(([g,items])=>{if(grp!=='הכל'&&grp!==g)return;
+    items.forEach(([qq,a])=>{if(q&&!(qq+' '+plain(a)).toLowerCase().includes(q))return;n++;
+      const d=document.createElement('details');d.className='faq';if(q)d.open=true;
+      d.innerHTML=`<summary><span>${qq}<br><span class="grp">${g}</span></span></summary><div class="ans">${a}</div>`;flist.appendChild(d)})});
+  if(!n)flist.innerHTML='<div class="empty">לא נמצאו תוצאות. נסו מילה אחרת.</div>';
+}
+fq.addEventListener('input',renderF);renderF();
+
+// a11y
+const root=document.documentElement,panel=document.getElementById('panel'),btn=document.getElementById('a11yBtn');
+let st={};try{st=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('a11y',JSON.stringify(st))}catch(e){}};
+const apply=()=>{['contrast','light','gray','font','spacing','links','headings','focus','still','cursor'].forEach(k=>root.classList.toggle('a-'+k,!!st[k]));
+  [0,1,2,3].forEach(i=>root.classList.toggle('fs'+i,(st.fs||0)===i&&i>0));
+  document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',!!st[b.dataset.a]))};
+apply();
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st[b.dataset.a]=!st[b.dataset.a];save();apply()});
+fsUp.onclick=()=>{st.fs=Math.min(3,(st.fs||0)+1);save();apply()};
+fsDown.onclick=()=>{st.fs=Math.max(0,(st.fs||0)-1);save();apply()};
+pReset.onclick=()=>{st={};save();apply()};
+const tp=o=>{panel.hidden=!o;btn.setAttribute('aria-expanded',o);if(o)panel.querySelector('button').focus();else btn.focus()};
+btn.onclick=()=>tp(panel.hidden);pClose.onclick=()=>tp(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)tp(false)});
+
+// progress, scrollspy, reveal
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const lk=[...document.querySelectorAll('#links a')];
+if('IntersectionObserver' in window){
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lk.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+  lk.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>
