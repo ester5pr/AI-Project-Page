@@ -264,6 +264,41 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
 .shot:not(.phone) .zoom img{width:100%;height:100%}
 .shot.phone .im{aspect-ratio:16/11}
 .shot.phone .zoom img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:96%;max-height:96%}
+
+/* תוכן המסמכים כטקסט אמיתי, בלי תמונות מתוחות */
+.shot.wide{grid-column:1/-1}
+.doc{padding:1.1rem 1.2rem;background:var(--bg2);border-bottom:1px solid var(--line)}
+.dh{font-weight:800;color:var(--brand-d);margin:.2rem 0 .7rem;font-size:1.05rem}
+.doc .dh:not(:first-child){margin-top:1.4rem}
+.frow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.5rem}
+.ar{align-self:center;color:var(--muted);font-style:normal;font-weight:800;font-size:1.1rem;flex:0 0 auto}
+.nd{flex:1 1 6.5rem;min-width:6.5rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.25rem;text-align:center}
+.nd b{color:var(--ink);font-size:.98rem;line-height:1.3}
+.nd span{font-size:.88rem;color:var(--ink2);line-height:1.4}
+.nd.db{border-radius:12px 12px 40% 40%/12px 12px 18% 18%}
+.nd.pick{background:var(--amber-l);border-color:var(--amber)}
+.split{display:grid;gap:.5rem;flex:1 1 11rem}
+.tools4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.tl{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:12px;padding:.8rem 1rem;text-align:center}
+.tl.t2{border-top-color:#1F8F8A}.tl.t3{border-top-color:#3A8A45}.tl.t4{border-top-color:#D9822B}
+.tl b{display:block;font-size:1.1rem;color:var(--ink)}
+.tl em{display:block;font-style:normal;font-weight:700;font-size:.9rem;color:var(--muted);margin-bottom:.3rem}
+.tl span{font-size:.92rem;color:var(--ink2)}
+.dn{font-size:.95rem;color:var(--muted);margin:.8rem 0 0}
+.dt{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dt table{min-width:0;width:100%;font-size:.93rem}
+.dt th{background:var(--brand);color:var(--on-brand);font-size:.9rem}
+.dt td{padding:.6rem .8rem}
+.dt td:first-child{font-weight:700;color:var(--brand-d);width:30%}
+.deckdoc{text-align:center;padding:1.6rem 1.2rem}
+.dtl{font-size:1.5rem;font-weight:800;color:var(--ink);margin:0 0 1.1rem;line-height:1.3}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.d3>div{border-radius:12px;padding:.8rem .6rem;display:flex;flex-direction:column;gap:.2rem}
+.d3 b{font-size:1.05rem}.d3 span{font-size:.88rem}
+.d3 .c1{background:#16264A}.d3 .c1 b,.d3 .c1 span{color:#fff}
+.d3 .c2{background:#E3E7EE}.d3 .c2 b{color:#1E2838}.d3 .c2 span{color:#38455A}
+.d3 .c3{background:#FF9A6B}.d3 .c3 b,.d3 .c3 span{color:#1E2838}
+@media (max-width:40rem){.tools4,.d3{grid-template-columns:minmax(0,1fr)}.ar{transform:rotate(-90deg);flex:1 0 100%;text-align:center}.dt td:first-child{width:auto}}
 </style>
 </head>
 <body>
@@ -393,13 +428,49 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
   <h2 id="h4x">מה בניתי</h2>
   <p>תוצר אחד מכל תחנה בדרך. כל התמונות הן מהפרויקט עצמו, והנתונים במסכים הם נתוני הדגמה.</p>
   <div class="grid">
-    <figure class="shot"><div class="im"><img src="media/spec-tobe.jpg" alt="עמוד מתוך מסמך האפיון: תרשים התהליך אחרי השינוי, בשני שלבים. שלב א׳ מאחורי הקלעים: תזמון יומי ב-Make, איסוף משרות, דליית מילות מפתח, זיהוי כפילויות ועדכון בסיס נתונים. שלב ב׳ של המשתמש: חיפוש משרות חדש, הצגת משרות ובחירת פעולה, שליחה או עדכון סטטוס" loading="lazy"></div><figcaption class="tx"><h3>תרשים התהליך החדש</h3><p>איסוף יומי מאחורי הקלעים, ופעולות המשתמש באפליקציה.</p></figcaption></figure>
-    <figure class="shot"><div class="im"><img src="media/spec-architecture.jpg" alt="עמוד הארכיטקטורה במסמך האפיון: ארבעה כלים, Base44 ממשק, Make לוגיקה, OpenAI מודל שפה ו-Supabase טבלאות נתונים, וטבלאות של תרחישי Make ושל טבלאות Supabase" loading="lazy"></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
-    <figure class="shot"><div class="im"><img src="media/spec-failures.jpg" alt="עמוד מצבי המסך ומה יכול להשתבש במסמך האפיון: טבלה של שגיאה, ממתין והצלחה, וטבלה של שבעה מקרי כשל ומה צריך לקרות בכל אחד" loading="lazy"></div><figcaption class="tx"><h3>מה יכול להשתבש</h3><p>שבעה מקרי כשל, ומה צריך לקרות בכל אחד מהם.</p></figcaption></figure>
+    <figure class="shot wide"><div class="doc"><p class="dh">שלב א׳: מאחורי הקלעים, פעם ביום</p>
+<div class="frow"><div class="nd "><b>תזמון יומי ב-Make</b><span>הפעלת התהליך פעם ביום</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>איסוף משרות</b><span>איסוף משרות ממערכות גיוס ולשוניות קריירה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>דליית מילות מפתח</b><span>שימוש ב-AI לחילוץ מילות מפתח לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>זיהוי כפילויות</b><span>סינון משרות לפי שם חברה ושם משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd db"><b>עדכון בסיס נתונים</b><span>שמירת המשרות המעודכנות במערכת</span></div></div>
+<p class="dh">שלב ב׳: המשתמש</p>
+<div class="frow"><div class="nd "><b>חיפוש משרות חדש</b><span>טריגר: כניסה לאפליקציה ולחיצה על חיפוש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>הצגת משרות</b><span>הצגה לפי פרופיל המשתמש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd pick"><b>פעולת משתמש</b><span>בחירת פעולה לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="split"><div class="nd "><b>שליחת קורות חיים</b><span>התאמת קורות חיים ושליחה למשרה</span></div><div class="nd "><b>עדכון סטטוס</b><span>הוגשה, ראיון, נדחה או התקבל</span></div></div></div></div><figcaption class="tx"><h3>תרשים התהליך החדש</h3><p>איסוף יומי מאחורי הקלעים, ופעולות המשתמש באפליקציה.</p></figcaption></figure>
+    <figure class="shot wide"><div class="doc"><div class="tools4">
+<div class="tl t1"><b>Base44</b><em>ממשק</em><span>הרשמה, מסך בית וחיפוש, ניהול קורות חיים, ניהול משרות ותצוגה</span></div>
+<div class="tl t2"><b>Make</b><em>לוגיקה</em><span>שלושה תרחישי אוטומציה בתזמון יומי</span></div>
+<div class="tl t3"><b>OpenAI</b><em>מודל שפה</em><span>דליית מילות מפתח מכל משרה</span></div>
+<div class="tl t4"><b>Supabase</b><em>טבלאות נתונים</em><span>משתמשים, חברות, משרות, מעקב שליחות, גרסאות קורות חיים</span></div></div>
+<p class="dn">שלושת התרחישים ב-Make כותבים ל-Supabase. Base44 מחובר ל-Supabase וקורא משם כדי להציג את התצוגה למשתמש. לחיצה על "חיפוש משרות חדש" קוראת מ-Supabase בלבד.</p>
+<p class="dh">תרחישי Make</p>
+<div class="dt"><table><thead><tr><th>תרחיש</th><th>טריגר</th><th>תוצר</th></tr></thead><tbody>
+<tr><td>1. איסוף משרות</td><td>תזמון יומי</td><td>משרות בישראל מרשימת החברות, ממערכות גיוס ומלשוניות Career.</td></tr>
+<tr><td>2. מילות מפתח וכפילויות</td><td>סיום תרחיש 1</td><td>מילות מפתח לכל משרה (OpenAI), ללא כפילויות. שמירה ועדכון בבסיס הנתונים, וסימון משרות שנעלמו כ"לא פעילות".</td></tr>
+<tr><td>3. התרעה על תקלה</td><td>כישלון של תרחיש 1 או 2</td><td>ניסיון חוזר, והתרעה אם התקלה חוזרת יותר מיום אחד.</td></tr></tbody></table></div>
+<p class="dh">טבלאות Supabase</p>
+<div class="dt"><table><thead><tr><th>טבלה</th><th>שדות עיקריים</th></tr></thead><tbody>
+<tr><td>משתמשים</td><td>פרטים אישיים, מדינה, עיר, רדיוס (ק"מ), מילות מפתח.</td></tr>
+<tr><td>חברות</td><td>שם החברה, מערכת גיוס, מזהה או כתובת לשונית Career, נגישה לסריקה (כן/לא).</td></tr>
+<tr><td>משרות</td><td>שם החברה, שם התפקיד, מיקום, קישור, מקור, תאריך איסוף, מילות מפתח (AI), פעילה (כן/לא).</td></tr>
+<tr><td>מעקב שליחות</td><td>משתמש, משרה, הוצגה למשתמש (כן/לא), עדיפות, סטטוס, גרסת קו"ח, תאריך פנייה, יעד, יעד למה?, שכר שהתבקש / שהוצע.</td></tr>
+<tr><td>גרסאות קורות חיים</td><td>משתמש, שם גרסה, קובץ, תאריך העלאה.</td></tr></tbody></table></div></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
+    <figure class="shot wide"><div class="doc"><p class="dh">מצבי המסך</p>
+<div class="dt"><table><thead><tr><th>מצב</th><th>מה קורה</th></tr></thead><tbody>
+<tr><td>שגיאה</td><td>מילות מפתח לחיפוש לא מולאו: השדה מסומן בכוכבית אדומה, והשליחה חסומה עד שממלאים אותו.</td></tr>
+<tr><td>ממתין</td><td>אחרי לחיצה על "כניסה", בדוא"ל וסיסמה או בקוד אימות: המסך ממתין לאישור, כדי שלא ילחצו פעמיים.</td></tr>
+<tr><td>הצלחה</td><td>קורות חיים הועלו בהצלחה, והמשתמש מקבל אישור לפני מעבר למסך הבא.</td></tr></tbody></table></div>
+<p class="dh">מה יכול להשתבש</p>
+<div class="dt"><table><thead><tr><th>המקרה</th><th>מה צריך לקרות</th></tr></thead><tbody>
+<tr><td>מילות מפתח לא מולאו</td><td>לחסום את השליחה ולהציג את השדה החסר, צמוד לכוכבית האדומה.</td></tr>
+<tr><td>קוד האימות לא הגיע / שגוי (כניסה בטלפון)</td><td>לאפשר שליחה חוזרת של קוד, בלי לפתוח מהתחלה את תהליך ההרשמה.</td></tr>
+<tr><td>אותה משרה מופיעה בכמה מקורות</td><td>לזהות כפילות לפי שם החברה ושם המשרה, ולשמור אותה פעם אחת.</td></tr>
+<tr><td>משרה שכבר הוצגה למשתמש</td><td>לא להציג אותה שוב בלחיצה על "חיפוש משרות חדש".</td></tr>
+<tr><td>אין משרות חדשות שמתאימות למשתמש</td><td>להציג הודעה מתאימה במסך הבית במקום רשימה ריקה, ולדלג על שלב הסימון.</td></tr>
+<tr><td>מערכת הגיוס או לשונית Career של חברה אינה נגישה</td><td>לסמן את החברה בטבלת החברות ולדלג עליה באיסוף.</td></tr>
+<tr><td>Make אינו זמין / האיסוף היומי נכשל</td><td>לנסות שוב מאוחר יותר, ולהתריע אם התקלה חוזרת על עצמה יותר מיום אחד.</td></tr></tbody></table></div></div><figcaption class="tx"><h3>מה יכול להשתבש</h3><p>שבעה מקרי כשל, ומה צריך לקרות בכל אחד מהם.</p></figcaption></figure>
     <figure class="shot phone"><div class="im"><img src="media/screen-login.png" alt="מסך הרשמה והתחברות באפליקציה: בחירה בין טלפון לאימייל, שדה מספר טלפון וכפתור שליחת קוד" loading="lazy"></div><figcaption class="tx"><h3>הרשמה בלי סיסמה</h3><p>קוד חד-פעמי לטלפון או לאימייל.</p></figcaption></figure>
     <figure class="shot phone"><div class="im"><img src="media/screen-home.png" alt="מסך הבית באפליקציה: כפתור חיפוש מהיר, ארבעה מונים של משרות ומועמדויות, ורשימת משרות" loading="lazy"></div><figcaption class="tx"><h3>מסך הבית</h3><p>חיפוש מהיר, מונים ורשימת משרות לסימון.</p></figcaption></figure>
     <figure class="shot phone"><div class="im"><img src="media/screen-applications.png" alt="מסך המועמדויות שלי באפליקציה: רשימת משרות עם סטטוסים ראיון, בתהליך, התקבל ונדחה" loading="lazy"></div><figcaption class="tx"><h3>המועמדויות שלי</h3><p>הסטטוס של כל משרה במקום אחד.</p></figcaption></figure>
-    <figure class="shot"><div class="im"><img src="media/deck-benefits.jpg" alt="שקופית מהמצגת השיווקית: לדעת תמיד למי שלחתם קורות חיים, עם שלוש שאלות: מה הסטטוס, מתי ואיזו גרסה" loading="lazy"></div><figcaption class="tx"><h3>המצגת השיווקית</h3><p>עשרה שקפים שנבנו ב-Gamma.</p></figcaption></figure>
+    <figure class="shot"><div class="doc deckdoc"><p class="dtl">לדעת תמיד למי שלחתם קורות חיים</p><div class="d3">
+<div class="c1"><b>מה הסטטוס?</b><span>רואים היכן עומדת ההגשה.</span></div>
+<div class="c2"><b>מתי?</b><span>תאריך ההגשה נשמר.</span></div>
+<div class="c3"><b>איזו גרסה?</b><span>יודעים בדיוק מה נשלח.</span></div></div></div><figcaption class="tx"><h3>המצגת השיווקית</h3><p>עשרה שקפים שנבנו ב-Gamma.</p></figcaption></figure>
     <figure class="shot empty"><div class="im">צילום מסך של דף הנחיתה יתווסף כאן</div><figcaption class="tx"><h3>דף הנחיתה</h3><p class="todo">משפט אחד יתווסף כאן.</p></figcaption></figure>
     <figure class="shot"><div class="im"><img src="media/make-waitlist.jpg" alt="צילום מסך של התרחיש ב-Make: Webhook, מסנן כתובת סבירה, חיפוש שורות ב-Google Sheets, ו-Router שמפצל לשני מסלולים. במסלול פנייה חדשה נוספת שורה לגיליון ונשלח מייל ב-Gmail, ובמסלול פנייה נוספת נשלח מייל נפרד" loading="lazy"></div><figcaption class="tx"><h3>תרחיש רשימת ההמתנה ב-Make</h3><p>מסנן לכתובת סבירה, חיפוש בגיליון, ו-Router (מפצל) לשני מסלולים: פנייה חדשה נרשמת בגיליון ומקבלת מייל, ולמי שכבר נרשם נשלח מייל נפרד.</p></figcaption></figure>
     <figure class="shot"><div class="im"><img src="media/make-job-collection.jpg" alt="צילום מסך של תרחיש איסוף המשרות ב-Make: תחילת ריצה, לולאה על קטגוריות BI, AI וניתוח נתונים, ו-Router שמפצל לשלושה מסלולים. שני מסלולים שולפים עמודות של משרות ומזהי משרות ושומרים אותם ב-Supabase עם בדיקה אם יש עמוד הבא, והמסלול השלישי ממתין לכל הקטגוריות ומסכם את הריצה" loading="lazy"></div><figcaption class="tx"><h3>תרחיש איסוף משרות מ-API פתוח</h3><p>תרחיש שאוסף משרות ממקור (API) פתוח. נבנה בעזרת Claude Code.</p></figcaption></figure>
