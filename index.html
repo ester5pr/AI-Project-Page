@@ -299,6 +299,17 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
 .d3 .c2{background:#E3E7EE}.d3 .c2 b{color:#1E2838}.d3 .c2 span{color:#38455A}
 .d3 .c3{background:#FF9A6B}.d3 .c3 b,.d3 .c3 span{color:#1E2838}
 @media (max-width:40rem){.tools4,.d3{grid-template-columns:minmax(0,1fr)}.ar{transform:rotate(-90deg);flex:1 0 100%;text-align:center}.dt td:first-child{width:auto}}
+.shot.pair .tx{margin-top:auto}
+.shot.pair.page .im img{object-fit:contain}
+.shot.pair.page .im{background:#fff;aspect-ratio:630/657;flex:none;padding:0}
+.shot.pair .doc{zoom:.62;flex:1}
+.shot.pair.wideimg .im{background:#fff;flex:1}
+.shot.pair.vid .im{flex:1;background:#000;padding:0}
+.shot.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* הארכיטקטורה: ריבוע קטן עם תצוגה מוקטנת והגדלה בלחיצה */
+.shot.arch .view{flex:1 1 0;min-height:15rem;overflow:hidden;position:relative}
+.shot.pair.arch .doc{zoom:.45;border:0}
+dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
 </style>
 </head>
 <body>
@@ -315,7 +326,7 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
       <a href="#lessons">תקלות</a>
       <a href="#resp">אחריות</a>
       <a href="#live">קישורים</a>
-      <a href="#extras">נספחים</a>
+      <a href="appendix/index.html">נספחים</a>
     </nav>
     <button class="iconbtn" id="a11yBtn" aria-label="הגדרות נגישות" aria-expanded="false" aria-controls="panel" title="נגישות"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
   </div>
@@ -388,7 +399,7 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
   <h2 id="h1x">הבעיה</h2>
   <p class="pull">מי שמחפשים עבודה עובדים יום שלם על חיפוש וסידור, ולא על ההחלטות.</p>
   <p>חיפוש עבודה דורש כניסה ידנית לכמה מקורות בנפרד: גוגל, לינקדאין ואתרי קריירה של חברות שמפרסמות משרות רק אצלן. על כל משרה צריך לבדוק אם היא רלוונטית, להתאים קורות חיים, לשלוח, ולזכור למי שלחתי, מתי, ומה הסטטוס.</p>
-  <p>בלי מערכת מסודרת קל לפספס משרות שמתפרסמות בין החיפושים, לשלוח קורות חיים כפולים לאותה משרה, או לאבד עקבות אחרי מי שכבר ענה. שעה ביום הולכת על חיפוש וסידור.</p>
+  <p>בלי מערכת מסודרת קל לשכוח איפה אנחנו עומדים, לשלוח קורות חיים כפולים לאותה משרה, או לאבד עקבות אחרי מי שכבר ענה. שעה ביום הולכת על חיפוש וסידור ואם כ"א מתקשרים אנחנו מבולבלים.</p>
 </div></div></section>
 
 <!-- 3. הפתרון -->
@@ -401,7 +412,6 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
     <li><b>3</b><div><strong>סימון ושיוך</strong><span>המשתמש מסמן מה רלוונטי, ולמשרה שנשלחה משייך את גרסת קורות החיים.</span></div></li>
     <li><b>4</b><div><strong>מעקב</strong><span>במסך ניהול משרות מתעדכן הסטטוס: הוגשה, ראיון, נדחה או התקבל.</span></div></li>
   </ol>
-  <p class="note" style="margin-top:1rem">המדד: חיסכון של כשעה וחצי ביום בניהול התהליך, מהאיתור ועד המעקב.</p>
 </div></div></section>
 
 <!-- 4. ארכיטקטורה -->
@@ -411,16 +421,16 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
   <div class="tw"><table>
     <thead><tr><th>שכבה</th><th>כלים</th><th>מה הם עושים</th></tr></thead>
     <tbody>
+      <tr><td>תכנון</td><td>Whimsical, Claude</td><td>תרשים התהליך והארכיטקטורה, וספריית ההנחיות.</td></tr>
       <tr><td>ממשק</td><td>Base44</td><td>בונה את האפליקציה מהנחיות בשפה חופשית: הרשמה, מסך בית וחיפוש, ניהול קורות חיים וניהול משרות.</td></tr>
-      <tr><td>שיחה</td><td class="todo">יושלם</td><td class="todo">אין עדיין תוכן לשכבה הזו.</td></tr>
+      <tr><td>שיחה</td><td>Botpress</td><td>רכיב שיחה בדף, שעונה מתוך מסמך ידע ומציג שהוא AI.</td></tr>
       <tr><td>אוטומציה</td><td>Make</td><td>שלושה תרחישים בתזמון יומי: איסוף משרות, מילות מפתח וכפילויות, והתרעה על תקלה.</td></tr>
-      <tr><td>נתונים</td><td>Supabase</td><td>מאגר המשתמשים, החברות, המשרות, מעקב השליחות וגרסאות קורות החיים, ואחסון קבצים.</td></tr>
-      <tr><td>בינה מלאכותית</td><td>OpenAI</td><td>דולה מילות מפתח מכל משרה, כדי לעזור בהתאמת קורות החיים.</td></tr>
-      <tr><td>תוכן</td><td>Gamma</td><td>המצגת השיווקית. בנוסף נבנו סרטון שיווקי ומייל ללקוח פוטנציאלי.</td></tr>
-      <tr><td>ניתוח</td><td class="todo">יושלם</td><td class="todo">אין עדיין תוכן לשכבה הזו.</td></tr>
+      <tr><td>נתונים</td><td>Supabase, Google Sheets</td><td>מאגר המשתמשים, החברות, המשרות, מעקב השליחות וגרסאות קורות החיים, ואחסון קבצים. שמירת לידים.</td></tr>
+      <tr><td>בינה מלאכותית</td><td>OpenAI, ChatGPT, Claude</td><td>דולה מילות מפתח מכל משרה, כדי לעזור בהתאמת קורות החיים. אפיון, ניסוח, הנחיות בנייה.</td></tr>
+      <tr><td>תוכן</td><td>Gamma, Claude</td><td>המצגת השיווקית. בנוסף נבנו סרטון שיווקי ומייל ללקוח פוטנציאלי.</td></tr>
+      <tr><td>ניתוח</td><td>Looker Studio</td><td>דוח של כמות לידים.</td></tr>
     </tbody>
   </table></div>
-  <p class="note" style="margin-top:.8rem">שלושת התרחישים ב-Make כותבים ל-Supabase. Base44 מחובר ל-Supabase וקורא משם, ולחיצה על "חיפוש משרות חדש" קוראת מ-Supabase בלבד.</p>
 </div></div></section>
 
 <!-- 5. מה בניתי -->
@@ -428,11 +438,12 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
   <h2 id="h4x">מה בניתי</h2>
   <p>תוצר אחד מכל תחנה בדרך. כל התמונות הן מהפרויקט עצמו, והנתונים במסכים הם נתוני הדגמה.</p>
   <div class="grid">
-    <figure class="shot wide"><div class="doc"><p class="dh">שלב א׳: מאחורי הקלעים, פעם ביום</p>
+    <figure class="shot pair page"><div class="im"><img src="media/spec-problem.png" alt="עמוד מתוך מסמך האפיון: הבעיה, מקורות החיפוש והמדד" loading="lazy"></div><figcaption class="tx"><h3>מסמך האפיון</h3><p>הבעיה, המדד, התהליך היום ואחרי השינוי, המסכים, מה יכול להשתבש והארכיטקטורה.</p></figcaption></figure>
+    <figure class="shot pair"><div class="doc"><p class="dh">שלב א׳: מאחורי הקלעים, פעם ביום</p>
 <div class="frow"><div class="nd "><b>תזמון יומי ב-Make</b><span>הפעלת התהליך פעם ביום</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>איסוף משרות</b><span>איסוף משרות ממערכות גיוס ולשוניות קריירה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>דליית מילות מפתח</b><span>שימוש ב-AI לחילוץ מילות מפתח לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>זיהוי כפילויות</b><span>סינון משרות לפי שם חברה ושם משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd db"><b>עדכון בסיס נתונים</b><span>שמירת המשרות המעודכנות במערכת</span></div></div>
 <p class="dh">שלב ב׳: המשתמש</p>
 <div class="frow"><div class="nd "><b>חיפוש משרות חדש</b><span>טריגר: כניסה לאפליקציה ולחיצה על חיפוש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>הצגת משרות</b><span>הצגה לפי פרופיל המשתמש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd pick"><b>פעולת משתמש</b><span>בחירת פעולה לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="split"><div class="nd "><b>שליחת קורות חיים</b><span>התאמת קורות חיים ושליחה למשרה</span></div><div class="nd "><b>עדכון סטטוס</b><span>הוגשה, ראיון, נדחה או התקבל</span></div></div></div></div><figcaption class="tx"><h3>תרשים התהליך החדש</h3><p>איסוף יומי מאחורי הקלעים, ופעולות המשתמש באפליקציה.</p></figcaption></figure>
-    <figure class="shot wide"><div class="doc"><div class="tools4">
+    <figure class="shot pair arch"><div class="view"><div class="doc"><div class="tools4">
 <div class="tl t1"><b>Base44</b><em>ממשק</em><span>הרשמה, מסך בית וחיפוש, ניהול קורות חיים, ניהול משרות ותצוגה</span></div>
 <div class="tl t2"><b>Make</b><em>לוגיקה</em><span>שלושה תרחישי אוטומציה בתזמון יומי</span></div>
 <div class="tl t3"><b>OpenAI</b><em>מודל שפה</em><span>דליית מילות מפתח מכל משרה</span></div>
@@ -449,47 +460,37 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
 <tr><td>חברות</td><td>שם החברה, מערכת גיוס, מזהה או כתובת לשונית Career, נגישה לסריקה (כן/לא).</td></tr>
 <tr><td>משרות</td><td>שם החברה, שם התפקיד, מיקום, קישור, מקור, תאריך איסוף, מילות מפתח (AI), פעילה (כן/לא).</td></tr>
 <tr><td>מעקב שליחות</td><td>משתמש, משרה, הוצגה למשתמש (כן/לא), עדיפות, סטטוס, גרסת קו"ח, תאריך פנייה, יעד, יעד למה?, שכר שהתבקש / שהוצע.</td></tr>
-<tr><td>גרסאות קורות חיים</td><td>משתמש, שם גרסה, קובץ, תאריך העלאה.</td></tr></tbody></table></div></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
-    <figure class="shot wide"><div class="doc"><p class="dh">מצבי המסך</p>
-<div class="dt"><table><thead><tr><th>מצב</th><th>מה קורה</th></tr></thead><tbody>
-<tr><td>שגיאה</td><td>מילות מפתח לחיפוש לא מולאו: השדה מסומן בכוכבית אדומה, והשליחה חסומה עד שממלאים אותו.</td></tr>
-<tr><td>ממתין</td><td>אחרי לחיצה על "כניסה", בדוא"ל וסיסמה או בקוד אימות: המסך ממתין לאישור, כדי שלא ילחצו פעמיים.</td></tr>
-<tr><td>הצלחה</td><td>קורות חיים הועלו בהצלחה, והמשתמש מקבל אישור לפני מעבר למסך הבא.</td></tr></tbody></table></div>
-<p class="dh">מה יכול להשתבש</p>
-<div class="dt"><table><thead><tr><th>המקרה</th><th>מה צריך לקרות</th></tr></thead><tbody>
-<tr><td>מילות מפתח לא מולאו</td><td>לחסום את השליחה ולהציג את השדה החסר, צמוד לכוכבית האדומה.</td></tr>
-<tr><td>קוד האימות לא הגיע / שגוי (כניסה בטלפון)</td><td>לאפשר שליחה חוזרת של קוד, בלי לפתוח מהתחלה את תהליך ההרשמה.</td></tr>
-<tr><td>אותה משרה מופיעה בכמה מקורות</td><td>לזהות כפילות לפי שם החברה ושם המשרה, ולשמור אותה פעם אחת.</td></tr>
-<tr><td>משרה שכבר הוצגה למשתמש</td><td>לא להציג אותה שוב בלחיצה על "חיפוש משרות חדש".</td></tr>
-<tr><td>אין משרות חדשות שמתאימות למשתמש</td><td>להציג הודעה מתאימה במסך הבית במקום רשימה ריקה, ולדלג על שלב הסימון.</td></tr>
-<tr><td>מערכת הגיוס או לשונית Career של חברה אינה נגישה</td><td>לסמן את החברה בטבלת החברות ולדלג עליה באיסוף.</td></tr>
-<tr><td>Make אינו זמין / האיסוף היומי נכשל</td><td>לנסות שוב מאוחר יותר, ולהתריע אם התקלה חוזרת על עצמה יותר מיום אחד.</td></tr></tbody></table></div></div><figcaption class="tx"><h3>מה יכול להשתבש</h3><p>שבעה מקרי כשל, ומה צריך לקרות בכל אחד מהם.</p></figcaption></figure>
-    <figure class="shot phone"><div class="im"><img src="media/screen-login.png" alt="מסך הרשמה והתחברות באפליקציה: בחירה בין טלפון לאימייל, שדה מספר טלפון וכפתור שליחת קוד" loading="lazy"></div><figcaption class="tx"><h3>הרשמה בלי סיסמה</h3><p>קוד חד-פעמי לטלפון או לאימייל.</p></figcaption></figure>
-    <figure class="shot phone"><div class="im"><img src="media/screen-home.png" alt="מסך הבית באפליקציה: כפתור חיפוש מהיר, ארבעה מונים של משרות ומועמדויות, ורשימת משרות" loading="lazy"></div><figcaption class="tx"><h3>מסך הבית</h3><p>חיפוש מהיר, מונים ורשימת משרות לסימון.</p></figcaption></figure>
-    <figure class="shot phone"><div class="im"><img src="media/screen-applications.png" alt="מסך המועמדויות שלי באפליקציה: רשימת משרות עם סטטוסים ראיון, בתהליך, התקבל ונדחה" loading="lazy"></div><figcaption class="tx"><h3>המועמדויות שלי</h3><p>הסטטוס של כל משרה במקום אחד.</p></figcaption></figure>
-    <figure class="shot"><div class="doc deckdoc"><p class="dtl">לדעת תמיד למי שלחתם קורות חיים</p><div class="d3">
-<div class="c1"><b>מה הסטטוס?</b><span>רואים היכן עומדת ההגשה.</span></div>
-<div class="c2"><b>מתי?</b><span>תאריך ההגשה נשמר.</span></div>
-<div class="c3"><b>איזו גרסה?</b><span>יודעים בדיוק מה נשלח.</span></div></div></div><figcaption class="tx"><h3>המצגת השיווקית</h3><p>עשרה שקפים שנבנו ב-Gamma.</p></figcaption></figure>
-    <figure class="shot empty"><div class="im">צילום מסך של דף הנחיתה יתווסף כאן</div><figcaption class="tx"><h3>דף הנחיתה</h3><p class="todo">משפט אחד יתווסף כאן.</p></figcaption></figure>
-    <figure class="shot"><div class="im"><img src="media/make-waitlist.jpg" alt="צילום מסך של התרחיש ב-Make: Webhook, מסנן כתובת סבירה, חיפוש שורות ב-Google Sheets, ו-Router שמפצל לשני מסלולים. במסלול פנייה חדשה נוספת שורה לגיליון ונשלח מייל ב-Gmail, ובמסלול פנייה נוספת נשלח מייל נפרד" loading="lazy"></div><figcaption class="tx"><h3>תרחיש רשימת ההמתנה ב-Make</h3><p>מסנן לכתובת סבירה, חיפוש בגיליון, ו-Router (מפצל) לשני מסלולים: פנייה חדשה נרשמת בגיליון ומקבלת מייל, ולמי שכבר נרשם נשלח מייל נפרד.</p></figcaption></figure>
-    <figure class="shot"><div class="im"><img src="media/make-job-collection.jpg" alt="צילום מסך של תרחיש איסוף המשרות ב-Make: תחילת ריצה, לולאה על קטגוריות BI, AI וניתוח נתונים, ו-Router שמפצל לשלושה מסלולים. שני מסלולים שולפים עמודות של משרות ומזהי משרות ושומרים אותם ב-Supabase עם בדיקה אם יש עמוד הבא, והמסלול השלישי ממתין לכל הקטגוריות ומסכם את הריצה" loading="lazy"></div><figcaption class="tx"><h3>תרחיש איסוף משרות מ-API פתוח</h3><p>תרחיש שאוסף משרות ממקור (API) פתוח. נבנה בעזרת Claude Code.</p></figcaption></figure>
+<tr><td>גרסאות קורות חיים</td><td>משתמש, שם גרסה, קובץ, תאריך העלאה.</td></tr></tbody></table></div></div></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/prompt-library.png" alt="ספריית הפרומפטים ב-Notion: טבלה עם שם, קטגוריה, למה נועדה והטקסט המלא" loading="lazy"></div><figcaption class="tx"><h3>ספריית ההנחיות</h3><p>הנחיות עם משתנים ב-Notion, ושני סוכנים שעזרו בכתיבה ובבקרה. ההנחיות עצמן מופיעות <a href="appendix/index.html#prompts">בעמוד הנספחים</a>.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/signup.webp" alt="מסך יצירת חשבון באפליקציה: הרשמה עם Google או עם שם, מייל וסיסמה" loading="lazy"></div><figcaption class="tx"><h3>דף ההרשמה</h3><p>לכניסה לאפליקציה יש להרשם.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/make-job-collection.jpg" alt="צילום מסך של תרחיש איסוף המשרות ב-Make: תחילת ריצה, לולאה על קטגוריות BI, AI וניתוח נתונים, ו-Router שמפצל לשלושה מסלולים. שני מסלולים שולפים עמודות של משרות ומזהי משרות ושומרים אותם ב-Supabase עם בדיקה אם יש עמוד הבא, והמסלול השלישי ממתין לכל הקטגוריות ומסכם את הריצה" loading="lazy"></div><figcaption class="tx"><h3>איסוף משרות ע"י אוטומציית Make</h3><p>סינון כפילויות, דליית מילות מפתח, מחיקת משרות לא רלוונטיות, נבנה בעזרת Claude Code.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/jobs-management.png" alt="מסך ניהול המשרות באפליקציה: סינון לפי סטטוס, רישום ידני של משרה, וטבלה עם תפקיד, חברה, סטטוס, קישור ועריכה" loading="lazy"></div><figcaption class="tx"><h3>מסך ניהול המשרות</h3><p>סינון לפי סטטוס, קישור למשרה, חיפוש, שיוך קורות חיים למשרה, עדכון פנימי של הערות ותאריך פניה.</p></figcaption></figure>
+    <figure class="shot pair vid"><div class="im"><video controls preload="metadata" poster="media/promo-poster.jpg" playsinline aria-label="הסרטון השיווקי"><source src="media/promo.mp4" type="video/mp4">הדפדפן שלכם אינו תומך בנגן וידאו.</video></div><figcaption class="tx"><h3>הזהות והסרטון</h3><p>שם, סמל, תמונת שיתוף, וסרטון תדמית של חצי דקה עם קריינות בעברית.</p></figcaption></figure>
+    <figure class="shot pair wideimg landing"><div class="im"><img src="media/landing-page.png" alt="דף הנחיתה של שלחתי: כותרת, כפתור לקבלת עדכון על האפליקציה, תצוגת מסך ניהול משרות בטלפון וחלון צ׳אט" loading="lazy"></div><figcaption class="tx"><h3>דף הנחיתה</h3><p>דף נחיתה שיווקי, להצגת האפליקציה, איסוף לידים ומענה על שאלות דרך בוט.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/make-waitlist.jpg" alt="צילום מסך של התרחיש ב-Make: Webhook, מסנן כתובת סבירה, חיפוש שורות ב-Google Sheets, ו-Router שמפצל לשני מסלולים. במסלול פנייה חדשה נוספת שורה לגיליון ונשלח מייל ב-Gmail, ובמסלול פנייה נוספת נשלח מייל נפרד" loading="lazy"></div><figcaption class="tx"><h3>תרחיש רשימת ההמתנה ב-Make</h3><p>מסנן לכתובת סבירה, חיפוש בגיליון, ו-Router (מפצל) לשני מסלולים: פנייה חדשה נרשמת בגיליון ומקבלת מייל, ולמי שכבר נרשם נשלח מייל נפרד.</p></figcaption></figure>
   </div>
-  <h3 class="sub">הסרטון השיווקי</h3>
-  <div class="video"><video controls preload="metadata" poster="media/promo-poster.jpg" playsinline><source src="media/promo.mp4" type="video/mp4">הדפדפן שלכם אינו תומך בנגן וידאו.</video></div>
 </div></div></section>
 
 <!-- 6. תקלות -->
 <section class="ch" id="lessons" aria-labelledby="h5x"><div class="wrap"><p class="no">05</p><div>
-  <h2 id="h5x">תקלות שלמדתי מהן</h2>
-  <div class="lessons">
-    <div class="lesson"><h3>כתובת מייל חסרה</h3>
-      <p>משתמש שהשאיר את שדה המייל ריק עלול להפעיל תהליך שלא יכול להסתיים: אין לאן לשלוח, ואף אחד לא יודע שמשהו חסר.</p>
-      <p class="l">הלקח: חוסמים את השליחה לפני שהתהליך מתחיל, ומסמנים את השדה החסר במקום שבו המשתמש רואה אותו.</p></div>
-    <div class="lesson"><h3>מייל שנשלח פעם שנייה</h3>
-      <p>לחיצה כפולה, או הפעלה חוזרת אחרי תקלה, עלולה לשלוח את אותו מייל פעמיים. בפעם הראשונה הכול נראה תקין, והבעיה מתגלה רק בשנייה.</p>
-      <p class="l">הלקח: בודקים גם מה קורה בפעם השנייה. אחרי לחיצה המסך עובר למצב "ממתין", וכפילויות מזוהות ולא נשמרות פעמיים.</p></div>
-  </div>
+  <h2 id="h5x">מה יכול להשתבש</h2>
+  <div class="dt"><table><thead><tr><th>המקרה</th><th>מה צריך לקרות</th></tr></thead><tbody>
+<tr><td>מילות מפתח לא מולאו</td><td>לחסום את השליחה ולהציג את השדה החסר, צמוד לכוכבית האדומה.</td></tr>
+<tr><td>מייל או סיסמה שגויים</td><td>להציג הודעה ולאפשר לנסות שוב, בלי לפתוח מהתחלה את תהליך ההרשמה.</td></tr>
+<tr><td>אותה משרה מופיעה בכמה מקורות</td><td>לזהות כפילות לפי שם החברה ושם המשרה, ולשמור אותה פעם אחת.</td></tr>
+<tr><td>משרה שכבר הוצגה למשתמש</td><td>לא להציג אותה שוב בלחיצה על "חיפוש משרות חדש".</td></tr>
+<tr><td>אין משרות חדשות שמתאימות למשתמש</td><td>להציג הודעה מתאימה במסך הבית במקום רשימה ריקה, ולדלג על שלב הסימון.</td></tr>
+<tr><td>מערכת הגיוס או לשונית Career של חברה אינה נגישה</td><td>לסמן את החברה בטבלת החברות ולדלג עליה באיסוף.</td></tr>
+<tr><td>Make אינו זמין / האיסוף היומי נכשל</td><td>לנסות שוב מאוחר יותר, ולהתריע אם התקלה חוזרת על עצמה יותר מיום אחד.</td></tr></tbody></table></div>
+  <h3 class="sub">מצבי המסך</h3>
+  <div class="dt"><table><thead><tr><th>מצב</th><th>מה קורה</th></tr></thead><tbody>
+<tr><td>שגיאה</td><td>מילות מפתח לחיפוש לא מולאו: השדה מסומן בכוכבית אדומה, והשליחה חסומה עד שממלאים אותו.</td></tr>
+<tr><td>ממתין</td><td>אחרי לחיצה על "כניסה", עם מייל וסיסמה או עם חשבון Google: המסך ממתין לאישור, כדי שלא ילחצו פעמיים.</td></tr>
+<tr><td>הצלחה</td><td>קורות חיים הועלו בהצלחה, והמשתמש מקבל אישור לפני מעבר למסך הבא.</td></tr></tbody></table></div>
+  <h3 class="sub">2 לקחים</h3>
+  <div class="dt"><table><tbody>
+  <tr><td>כתובת מייל חסרה</td><td>חוסמים את השליחה לפני שהתהליך מתחיל, ומסמנים את השדה החסר במקום שבו המשתמש רואה אותו.</td></tr>
+  <tr><td>מייל שנשלח פעם שנייה</td><td>בודקים גם מה קורה בפעם השנייה. אחרי לחיצה המסך עובר למצב "ממתין", וכפילויות מזוהות ולא נשמרות פעמיים.</td></tr></tbody></table></div>
 </div></div></section>
 
 <!-- 7. אחריות -->
@@ -497,7 +498,7 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
   <h2 id="h6x">אחריות</h2>
   <div class="trio">
     <div><h3>נגישות</h3><p>הדף נכתב בעברית מימין לשמאל, עם תפריט נגישות: גודל טקסט, ניגודיות גבוהה, ריווח והדגשת מיקוד. לכל תמונה יש טקסט חלופי.</p></div>
-    <div><h3>פרטיות</h3><p>ההתחברות בקוד חד-פעמי, בלי סיסמה. נתוני המסכים כאן הם נתוני הדגמה, ורשימות עם כתובות מייל לא מפורסמות באתר.</p></div>
+    <div><h3>פרטיות</h3><p>ההתחברות לאפליקציה היא עם מייל וסיסמה או עם חשבון Google, ואפשר לשמור את פרטי ההתחברות אוטומטית. נתוני המסכים כאן הם נתוני הדגמה, ורשימות עם כתובות מייל לא מפורסמות באתר.</p></div>
     <div><h3>שקיפות</h3><p>ה-AI דולה מילות מפתח בלבד. המשתמש הוא שמחליט מה רלוונטי ואיזה קובץ קורות חיים לשלוח.</p></div>
   </div>
 </div></div></section>
@@ -509,134 +510,16 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
     <a class="btn" href="https://e-str-cloud.github.io/LandingPage/" target="_blank" rel="noopener">דף הנחיתה</a>
     <a class="btn" href="https://pretty-path-career-pro.base44.app" target="_blank" rel="noopener">האפליקציה</a>
     <a class="btn ghost" aria-disabled="true" role="link">הדוח: יתווסף</a>
-    <a class="btn ghost" href="files/marketing-deck.pptx" download>המצגת</a>
   </div>
   <h3 class="sub">מה הייתי משנה</h3>
   <p class="todo">הפסקה הזו תיכתב כאן.</p>
 </div></div></section>
 
-<!-- נספחים -->
-<section class="ch" id="extras" aria-labelledby="h8x"><div class="wrap"><p class="no">+</p><div>
-  <h2 id="h8x">נספחים</h2>
-
-  <h3 class="sub">המייל ללקוח הפוטנציאלי</h3>
-  <div class="mail">
-    <div class="subj"><b>נושא:</b> סוף לאבד עקבות אחרי קורות החיים ששלחת</div>
-    <div class="body">
-      <p>היי,</p>
-      <p>כמה פעמים קרה ששלחת קורות חיים למשרה, ואחרי כמה ימים כבר לא זכרת אם שלחת אליה בכלל, איזו גרסת קורות חיים שלחת, או מה הסטטוס שלה? בלי מערכת מסודרת, זה קורה כל הזמן, וזה גם מוביל לשליחה כפולה של אותה משרה ולפספוס מעקב אחרי מי שכבר ענה.</p>
-      <p>העוזר האוטומטי שבנינו שם דגש בדיוק על החלק הזה. כל משרה שנשלחת נשמרת עם הפרטים שלה: לאיזו משרה נשלח, איזו גרסת קורות חיים שויכה אליה, מתי זה קרה, ובאיזה שלב את/ה נמצא/ת מולה. המערכת זוכרת בשבילך, ואתה רק מעדכן את הסטטוס כשמשהו משתנה.</p>
-      <p><b>איך זה עובד בפועל:</b></p>
-      <ul>
-        <li>נכנסים לאפליקציה ומגדירים מראש מה מחפשים.</li>
-        <li>לוחצים על "חפש", והמערכת מריצה את החיפוש אוטומטית.</li>
-        <li>כל משרה מוצגת פעם אחת בלבד, ואתם מסמנים מה רלוונטי ומה לא.</li>
-        <li>למשרה ששלחתם אליה קורות חיים, משייכים את הגרסה הרלוונטית.</li>
-        <li>כשחברה חוזרת אליכם, רואים מיד מה שלחתם, למי ומתי.</li>
-      </ul>
-      <p>התוצאה: סוף לתהייה "האם כבר שלחתי לחברה הזו?", וכל מה שנשלח מתועד ומאורגן במקום אחד.</p>
-      <p style="margin:0">מוזמן/ת להתחיל ולראות איך זה עובד עבורך. בברכה</p>
-    </div>
-  </div>
-
-  <h3 class="sub">ספריית ההנחיות</h3>
-  <p>תשע הנחיות שליוו את העבודה, כל אחת עם מה שתוקן בדרך. אפשר להעתיק ולהשתמש.</p>
-  <div id="plist"></div>
-
-  <h3 class="sub" id="faq">שאלות ותשובות: מדריך למשתמש</h3>
-  <div class="faqtools">
-    <label class="search"><span class="sr">חיפוש בשאלות ותשובות</span><input id="fq" type="search" placeholder="חיפוש בשאלות" autocomplete="off"></label>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא"></div>
-  <div id="flist" aria-live="polite"></div>
-
-  <h3 class="sub" id="files">מסמכים להורדה</h3>
-  <div class="dls">
-    <a class="dl" href="files/stage1-spec.pptx" download><span class="ext">PPTX</span><span><b>שלב 1 · מסמך אפיון</b><small>עוזר אוטומטי בחיפוש עבודה</small></span></a>
-    <a class="dl" href="files/stage2-tools.xlsx" download><span class="ext">XLSX</span><span><b>שלב 2 · בחירת כלים</b><small>כלי ונימוק לכל תהליך</small></span></a>
-    <a class="dl" href="files/stage3-email.docx" download><span class="ext">DOCX</span><span><b>שלב 3 · מייל ללקוח</b><small>המסר השיווקי</small></span></a>
-    <a class="dl" href="files/stage4-smart-assistant.pptx" download><span class="ext">PPTX</span><span><b>שלב 4 · עוזר חכם</b><small>מצגת הפרויקט</small></span></a>
-    <a class="dl" href="files/marketing-deck.pptx" download><span class="ext">PPTX</span><span><b>מצגת שיווקית</b><small>חיפוש עבודה, עם סדר</small></span></a>
-    <a class="dl" href="files/prompt-library.xlsx" download><span class="ext">XLSX</span><span><b>ספריית הנחיות</b><small>תשע הנחיות ומה תוקן</small></span></a>
-    <a class="dl" href="files/user-guide-faq.md" download><span class="ext">MD</span><span><b>שאלות ותשובות</b><small>מדריך למשתמש</small></span></a>
-  </div>
-</div></div></section>
 </main>
 
-<footer><div class="wrap">שלחתי · פרויקט הגמר בקורס מיישמי AI ואוטומציה · אסתר פרץ · 3 בינואר 2027</div></footer>
+<footer><div class="wrap">שלחתי · פרויקט הגמר בקורס מיישמי AI ואוטומציה · אסתר פרץ · 3 בינואר 2027 · <a href="appendix/index.html">נספחים</a></div></footer>
 
 <script>
-const PROMPTS=[
-{n:"סיכום מסמך אפיון בשלוש שורות",why:"בדיקה מהירה שהמסמך ברור. אם הוא לא מצליח לסכם, המסמך לא ברור מספיק.",t:"קרא את מסמך האפיון המצורף\nסכם בשלוש שורות: מה הבעיה, מה הפתרון, ומה המדד\nבלי כותרות ובלי הקדמה",fix:"אין שינוי בדרך.",out:"שורות ספורות"},
-{n:"רשימת מה יכול להשתבש",why:"מילוי סעיף 6 במסמך האפיון, בפורמט קבוע.",t:"קרא את המסמך המצורף, וכתוב שלוש שורות של “מה יכול להשתבש”\nכל שורה בפורמט: המקרה ← מה צריך לקרות\nדוגמאות:\nחסרה כתובת מייל ← לחסום את השליחה ולהסביר מה חסר, ליד השדה\nהמערכת לא זמינה ← לנסות שוב מאוחר יותר, ולהתריע אם זה חוזר\nעכשיו שלוש שורות לתהליך שבמסמך, באותו פורמט בדיוק",fix:"בלי הדוגמאות התקבלו פסקאות. שתי הדוגמאות הן מה שקבע את הפורמט.",out:"רשימה"},
-{n:"ניתוח תהליך בשלבים",why:"איתור נקודת הכשל והחוסרים במסמך, לפני שממשיכים לבנות.",t:"נתח את התהליך במסמך בשלושה שלבים, שורה אחת לכל שלב:\n1. מה מפעיל את התהליך\n2. איפה הנקודה שהכי סביר שתישבר\n3. ורק אז - מה חסר במסמך כדי לבנות אותו",fix:"בלי המילים “ורק אז” הוא קפץ ישר למסקנה בלי לנתח.",out:"שורות ספורות"},
-{n:"הצעת שיפור מנקודת מבט של מומחה",why:"לקבל זווית מקצועית על התהליך, ולא רק תיאור שלו.",t:"אתה מומחה לאוטומציה עסקית עם עשר שנות ניסיון\nקרא את המסמך והצע שיפור אחד לתהליך - שיפור שחוסך זמן או מונע תקלה\nנמק בשתי שורות",fix:"בלי הגדרת התפקיד ההצעות היו כלליות. עם התפקיד הן נעשו ספציפיות יותר. אפשר להחליף את תחום המומחיות בסוגריים מרובעים.",out:"שורות ספורות"},
-{n:"שיפור הצעה בשלושה סבבים",why:"ליטוש תוצר קיים, בלי לשכתב אותו מאפס.",t:"קח את ההצעה מהתשובה הקודמת, ובצע שלושה שינויים, אחד בכל הודעה:\n1. “הוסף איזה כלי נדרש כדי לבצע את השיפור”\n2. “הוסף מה יכול להשתבש בו”\n3. “קצר את הכל לחמש שורות, בלי לאבד את שני הסעיפים שהוספת”",fix:"בקיצור האחרון הוא איבד את אחד הסעיפים. נוספה ההוראה “בלי לאבד”.",out:"שורות ספורות"},
-{n:"תיקון שגיאות וניסוח במסמך",why:"ניקוי המסמך לפני שבונים עליו תוצרים נוספים.",t:"עבור על מסמך האפיון המצורף\nתקן שגיאות כתיב ותחביר\nסמן משפטים שאינם ברורים, והצע ניסוח חלופי לכל אחד\nאל תשנה את התוכן ואל תוסיף מידע שלא כתוב\nהחזר טבלה: מה כתוב היום · מה ההצעה · למה",fix:"בלי השורה “אל תשנה את התוכן” הוא הוסיף סעיפים שלא התבקשו.",out:"טבלה"},
-{n:"המלצת כלים לפי מסמך אפיון",why:"לבחור כלי לכל שלב בתהליך, מתוך רשימה סגורה ובעדיפות לחינמי.",t:"לכל שלב בתהליך שבמסמך, המלץ על כלי מתוך הרשימה הבאה בלבד:\n[רשימת הכלים]\nלכל כלי: שורה אחת למה דווקא הוא, ומה העלות\nעדיפות מוחלטת לכלים ללא עלות. אם אין חלופה חינמית - ציין זאת\nהחזר טבלה: שלב ; כלי ; נימוק ; עלות",fix:"בלי “מתוך הרשימה הבאה בלבד” הוא הציע כלים שלא נלמדו בקורס. Supabase נוסף ידנית לרשימה ככלי.",out:"טבלה"},
-{n:"מייל ללקוח פוטנציאלי",why:"הצגת הפרויקט למי שעשוי לרצות אותו, אחרי שנבחרו הכלים.",t:"לפי המסמך והטבלה שנתת, נסח מייל מקצועי\nהנמען: [סוג הלקוח] שמתמודד עם [הבעיה]\nהמייל יציג את הבעיה שהפתרון פותר, מה הוא כולל, ומה החיסכון\nחמש עד שבע שורות, טון עסקי ומדוד, בלי שבחים מוגזמים\nאל תציין תהליכים טכניים, רק מנקודת מבט של משתמש\nסיים בשאלה אחת שמזמינה תגובה\nכתוב גם שורת נושא",fix:"בגרסה הראשונה המייל הבטיח חיסכון שלא הופיע במסמך. נוספה בדיקה: “הסר כל מספר שלא מופיע במסמך”. והוגדר שהמייל מיועד למשתמש ולא לטכני.",out:"מייל"},
-{n:"מצגת שיווקית לפי תיק הפרויקט",why:"הפיכת החומר לפורמט שאפשר להציג בפגישה.",t:"לפי המסמך, הטבלה והמייל - בנה מצגת שיווקית קצרה\nחמישה עד שישה שקפים: הבעיה ; הפתרון ; איך זה עובד ; הכלים ; החיסכון ; צעד הבא\nכותרת קצרה ושתיים-שלוש נקודות בכל שקף, בלי פסקאות\nשכל העמודות יהיו בעיצוב אחיד\nהעברית מיושרת לימין, בכיוון RTL\nהחזר קובץ PPTX להורדה",fix:"בלי ההוראה על RTL העברית יצאה הפוכה בחלק מהשקפים, והעיצוב לא היה אחיד. נדרש שינוי ידני של הטקסט.",out:"קובץ"}
-];
-const pl=document.getElementById('plist');
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-PROMPTS.forEach((p,i)=>{
-  const d=document.createElement('details');d.className='prompt rv';
-  d.innerHTML=`<summary><span class="pn">${i+1}</span>${esc(p.n)}</summary><div class="pb"><p style="margin:0">${esc(p.why)}</p><h4>הטקסט המלא</h4><div class="code" id="pc${i}">${esc(p.t)}</div><button class="copy" data-i="${i}" type="button">העתקת הפרומפט</button><h4>פורמט הפלט</h4><p style="margin:0">${esc(p.out)}</p><h4>מה תוקן בדרך</h4><p style="margin:0">${esc(p.fix)}</p></div>`;
-  pl.appendChild(d);
-});
-pl.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const t=PROMPTS[+b.dataset.i].t;
-  const done=()=>{b.textContent='הועתק ✓';setTimeout(()=>b.textContent='העתקת הפרומפט',1800)};
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('pc'+b.dataset.i));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(_){}});
-});
-
-const FAQ=[
-["הרשמה והתחברות",[
- ["איך נרשמים לאפליקציה?","<p>נכנסים למסך ההרשמה ומזינים כתובת אימייל או מספר טלפון. תקבלו קוד חד-פעמי שבאמצעותו תאמתו את החשבון ותתחברו.</p>"],
- ["האם צריך לזכור סיסמה?","<p>לא. ההתחברות מתבצעת באמצעות קוד חד-פעמי שנשלח אליכם.</p>"],
- ["לא קיבלתי קוד התחברות. מה לעשות?","<ol><li>בדקו שהזנתם כתובת אימייל או מספר טלפון נכונים.</li><li>בדקו אם ההודעה הגיעה לתיקיית דואר הזבל.</li><li>המתינו מעט ובקשו לשלוח קוד חדש.</li></ol>"]]],
-["פרופיל חיפוש",[
- ["למה צריך להזין מילות מפתח?","<p>מילות המפתח עוזרות למצוא משרות שמתאימות לתחומי העיסוק, לניסיון ולתפקידים שאתם מחפשים. לדוגמה: מנהל פרויקטים, אנליסט נתונים, BI Developer, מנהל תפעול, SQL. ככל שהן מדויקות יותר, התוצאות ממוקדות יותר.</p>"],
- ["האם אפשר להוסיף כמה מילות מפתח ולשנות אותן?","<p>כן. מומלץ להוסיף כמה מילות מפתח לתפקידים שונים, ואפשר לעדכן, להוסיף או להסיר אותן בכל שלב בפרופיל.</p>"],
- ["האם חובה להזין כתובת מגורים?","<p>לא. הזנת מיקום היא אופציונלית. אם תזינו, אפשר למקד את החיפוש למשרות באזור המגורים.</p>"]]],
-["קורות חיים",[
- ["האם אפשר להעלות יותר מקובץ קורות חיים אחד?","<p>כן. אפשר להעלות כמה גרסאות ולשמור כל אחת בנפרד, למשל קורות חיים לתפקידי ניהול, לתפקידי BI ולתפקידי אנליזה.</p>"],
- ["למה כדאי לשמור כמה גרסאות?","<p>לא כל משרה דורשת את אותם הדגשים. כמה גרסאות מאפשרות לבחור את הקובץ המתאים ביותר לכל משרה.</p>"],
- ["אפשר לתת שם לכל גרסה ולעדכן קבצים שהועלו?","<p>כן. מומלץ לתת לכל קובץ שם ברור, ואפשר לנהל ולעדכן את הגרסאות.</p>"],
- ["איך אדע איזה קובץ קורות חיים שלחתי למשרה מסוימת?","<p>כשמקשרים גרסה למשרה, הקשר נשמר, ואפשר לחזור ולבדוק באיזו גרסה השתמשתם.</p>"]]],
-["חיפוש משרות",[
- ["איך מחפשים משרות?","<p>אחרי שהגדרתם מילות מפתח בפרופיל, נכנסים למסך חיפוש המשרות ולוחצים על חיפוש. מוצגות משרות רלוונטיות לפי ההגדרות שלכם.</p>"],
- ["האם צריך לבצע חיפוש מחדש בכל פעם?","<p>כן. כדי לקבל תוצאות מעודכנות מומלץ להפעיל חיפוש מחדש.</p>"],
- ["האם כל המשרות שמופיעות מתאימות לי?","<p>לא בהכרח. החיפוש מתבסס על מילות המפתח, ולכן חשוב לבדוק את תיאור התפקיד והדרישות לפני שמחליטים.</p>"],
- ["מצאתי משרה מעניינת. מה עושים עכשיו?","<p>מסמנים אותה כרלוונטית ומוסיפים אותה לניהול המשרות, כדי לעקוב אחרי המשך התהליך.</p>"],
- ["מה קורה אם משרה אינה מתאימה? האם סימון מוחק אותה?","<p>מסמנים אותה כלא רלוונטית. הסימון נועד לסנן, אינו מחיקה לצמיתות, וניתן לשנות אותו בהמשך.</p>"],
- ["איך מגיעים להגשת מועמדות?","<p>בפרטי המשרה יש קישור למקור הפרסום, ומשם ממשיכים להגשה.</p>"]]],
-["ניהול מועמדויות",[
- ["למה כדאי להוסיף משרה לניהול?","<p>כדי שלא תאבדו מעקב אחרי משרות שפניתם אליהן, מועמדויות שהגשתם וראיונות שנקבעו.</p>"],
- ["אילו סטטוסים אפשר להגדיר?","<ul><li><b>טרם הוגש</b> – המשרה מעניינת, עדיין לא הגשתם.</li><li><b>הוגש</b> – שלחתם מועמדות.</li><li><b>זימון לראיון</b> – קיבלתם הזמנה.</li><li><b>נדחה</b> – קיבלתם תשובה שלילית.</li><li><b>התקבל</b> – התקבלתם לתפקיד.</li><li><b>רלוונטי</b> – רוצים לשמור את המשרה.</li><li><b>לא רלוונטי</b> – המשרה אינה מתאימה.</li></ul>"],
- ["אפשר לשנות סטטוס?","<p>כן, בכל שלב בהתאם להתקדמות תהליך הגיוס.</p>"],
- ["איזה מידע נוסף אפשר לשמור על כל משרה?","<ul><li>תאריך הגשת מועמדות.</li><li>שם איש קשר.</li><li>תאריך יעד למעקב.</li><li>שכר שהוצע או צוין.</li><li>הערות אישיות, למשל שם המגייסת, פרטי שיחה ושאלות לראיון.</li></ul>"],
- ["איך אדע למי כבר שלחתי קורות חיים?","<p>ברשימת המשרות המנוהלות והסטטוסים שלהן רואים אילו ממתינות להגשה ואילו כבר בתהליך.</p>"]]],
-["טיפים",[
- ["איך לשפר את תוצאות החיפוש?","<ul><li>השתמשו במילות מפתח שונות לתפקיד המבוקש.</li><li>כללו שמות תפקידים בעברית ובאנגלית.</li><li>עדכנו את מילות החיפוש כשמשנים כיוון מקצועי.</li><li>בדקו את התוצאות באופן שוטף.</li></ul>"],
- ["איך לא לפספס הזדמנויות?","<p>מומלץ להיכנס לאפליקציה באופן קבוע, לבדוק משרות חדשות ולעדכן את מצב המועמדויות.</p>"],
- ["איך להתכונן לראיון עבודה?","<p>השתמשו בפרטי המשרה ובהערות ששמרתם כדי לרכז את דרישות התפקיד, פרטי איש הקשר והמידע החשוב לקראת הראיון.</p>"]]],
-["עזרה",[
- ["צריכים עזרה?","<p>אם נתקלתם בבעיה או שיש שאלה שלא מצאתם לה תשובה, אפשר לפנות לתמיכה דרך ערוץ יצירת הקשר של האפליקציה. בהצלחה במציאת התפקיד הבא!</p>"]]]
-];
-const flist=document.getElementById('flist'),chips=document.getElementById('chips'),fq=document.getElementById('fq');
-let grp='הכל';
-['הכל',...FAQ.map(g=>g[0])].forEach(g=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=g;b.setAttribute('aria-pressed',g==='הכל');b.onclick=()=>{grp=g;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));renderF()};chips.appendChild(b)});
-const plain=h=>h.replace(/<[^>]+>/g,' ');
-function renderF(){
-  const q=fq.value.trim().toLowerCase();let n=0;flist.innerHTML='';
-  FAQ.forEach(([g,items])=>{if(grp!=='הכל'&&grp!==g)return;
-    items.forEach(([qq,a])=>{if(q&&!(qq+' '+plain(a)).toLowerCase().includes(q))return;n++;
-      const d=document.createElement('details');d.className='faq';if(q)d.open=true;
-      d.innerHTML=`<summary><span>${qq}<br><span class="grp">${g}</span></span></summary><div class="ans">${a}</div>`;flist.appendChild(d)})});
-  if(!n)flist.innerHTML='<div class="empty">לא נמצאו תוצאות. נסו מילה אחרת.</div>';
-}
-fq.addEventListener('input',renderF);renderF();
-
 // a11y
 const root=document.documentElement,panel=document.getElementById('panel'),btn=document.getElementById('a11yBtn');
 let st={};try{st=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}
@@ -656,7 +539,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)tp(fa
 // progress, scrollspy, reveal
 const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const lk=[...document.querySelectorAll('#links a')];
+const lk=[...document.querySelectorAll('#links a[href^="#"]')];
 if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lk.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
   lk.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
@@ -677,6 +560,14 @@ if('IntersectionObserver' in window){
     img.parentNode.insertBefore(b,img);b.appendChild(img);
     b.addEventListener('click',()=>{im.src=img.currentSrc||img.src;im.alt=img.alt;cap.textContent=t;dlg.showModal()});
   });
+  // הארכיטקטורה היא טקסט ולא תמונה: מגדילים עותק שלה באותו חלון
+  document.querySelectorAll('.shot.arch .view').forEach(v=>{
+    const t=v.closest('.shot').querySelector('h3').textContent;
+    const b=document.createElement('button');b.type='button';b.className='zoom';
+    b.setAttribute('aria-label','הגדלה: '+t);v.appendChild(b);
+    b.addEventListener('click',()=>{im.style.display='none';cap.textContent=t;cap.before(v.querySelector('.doc').cloneNode(true));dlg.showModal()});
+  });
+  dlg.addEventListener('close',()=>{const d=dlg.querySelector('.box>.doc');if(d)d.remove();im.style.display=''});
   dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.classList.contains('x'))dlg.close()});
 })();
 </script>
