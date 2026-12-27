@@ -281,6 +281,7 @@ dialog.lb .x{position:absolute;top:-.6rem;left:-.6rem;width:2.6rem;height:2.6rem
 .split{display:grid;gap:.5rem;flex:1 1 11rem}
 .tools4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 .tl{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:12px;padding:.8rem 1rem;text-align:center}
+.tools4>.tl:last-child{grid-column:1/-1}
 .tl.t2{border-top-color:#1F8F8A}.tl.t3{border-top-color:#3A8A45}.tl.t4{border-top-color:#D9822B}
 .tl b{display:block;font-size:1.1rem;color:var(--ink)}
 .tl em{display:block;font-style:normal;font-weight:700;font-size:.9rem;color:var(--muted);margin-bottom:.3rem}
@@ -408,7 +409,7 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
   <h2 id="h2x">הפתרון</h2>
   <p class="pull">אפליקציה שאוספת משרות מאחורי הקלעים, מציגה כל משרה פעם אחת בלבד, ושומרת את כל מה שנשלח במקום אחד.</p>
   <ol class="steps" aria-label="איך הפתרון עובד" style="list-style:none">
-    <li><b>1</b><div><strong>איסוף יומי</strong><span>פעם ביום Make אוסף משרות בישראל ממערכות גיוס ומלשוניות Career של חברות, וה-AI דולה מילות מפתח מכל משרה.</span></div></li>
+    <li><b>1</b><div><strong>איסוף יומי</strong><span>פעם ביום Make אוסף משרות בישראל ממערכות גיוס ומלשוניות Career של חברות.</span></div></li>
     <li><b>2</b><div><strong>חיפוש בלחיצה</strong><span>"חיפוש משרות חדש" שולף מהמאגר משרות לפי מילות המפתח, העיר והרדיוס של המשתמש.</span></div></li>
     <li><b>3</b><div><strong>סימון ושיוך</strong><span>המשתמש מסמן מה רלוונטי, ולמשרה שנשלחה משייך את גרסת קורות החיים.</span></div></li>
     <li><b>4</b><div><strong>מעקב</strong><span>במסך ניהול משרות מתעדכן הסטטוס: הוגשה, ראיון, נדחה או התקבל.</span></div></li>
@@ -425,9 +426,9 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
       <tr><td>תכנון</td><td>Whimsical, Claude</td><td>תרשים התהליך והארכיטקטורה, וספריית ההנחיות.</td></tr>
       <tr><td>ממשק</td><td>Base44</td><td>בונה את האפליקציה מהנחיות בשפה חופשית: הרשמה, מסך בית וחיפוש, ניהול קורות חיים וניהול משרות.</td></tr>
       <tr><td>שיחה</td><td>Botpress</td><td>רכיב שיחה בדף, שעונה מתוך מסמך ידע ומציג שהוא AI.</td></tr>
-      <tr><td>אוטומציה</td><td>Make</td><td>שלושה תרחישים בתזמון יומי: איסוף משרות, מילות מפתח וכפילויות, והתרעה על תקלה.</td></tr>
+      <tr><td>אוטומציה</td><td>Make</td><td>שלושה תרחישים בתזמון יומי: איסוף משרות, טיפול בכפילויות, והתרעה על תקלה.</td></tr>
       <tr><td>נתונים</td><td>Supabase, Google Sheets</td><td>מאגר המשתמשים, החברות, המשרות, מעקב השליחות וגרסאות קורות החיים, ואחסון קבצים. שמירת לידים.</td></tr>
-      <tr><td>בינה מלאכותית</td><td>OpenAI, ChatGPT, Claude</td><td>דולה מילות מפתח מכל משרה, כדי לעזור בהתאמת קורות החיים. אפיון, ניסוח, הנחיות בנייה.</td></tr>
+      <tr><td>בינה מלאכותית</td><td>ChatGPT, Claude</td><td>אפיון, ניסוח, הנחיות בנייה.</td></tr>
       <tr><td>תוכן</td><td>Gamma, Claude</td><td>המצגת השיווקית. בנוסף נבנו סרטון שיווקי ומייל ללקוח פוטנציאלי.</td></tr>
       <tr><td>ניתוח</td><td>Looker Studio</td><td>דוח של כמות לידים.</td></tr>
     </tbody>
@@ -441,30 +442,29 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
   <div class="grid">
     <figure class="shot pair page"><div class="im"><img src="media/spec-problem.png" alt="עמוד מתוך מסמך האפיון: הבעיה, מקורות החיפוש והמדד" loading="lazy"></div><figcaption class="tx"><h3>מסמך האפיון</h3><p>הבעיה, המדד, התהליך היום ואחרי השינוי, המסכים, מה יכול להשתבש והארכיטקטורה.</p></figcaption></figure>
     <figure class="shot pair"><div class="doc"><p class="dh">שלב א׳: מאחורי הקלעים, פעם ביום</p>
-<div class="frow"><div class="nd "><b>תזמון יומי ב-Make</b><span>הפעלת התהליך פעם ביום</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>איסוף משרות</b><span>איסוף משרות ממערכות גיוס ולשוניות קריירה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>דליית מילות מפתח</b><span>שימוש ב-AI לחילוץ מילות מפתח לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>זיהוי כפילויות</b><span>סינון משרות לפי שם חברה ושם משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd db"><b>עדכון בסיס נתונים</b><span>שמירת המשרות המעודכנות במערכת</span></div></div>
+<div class="frow"><div class="nd "><b>תזמון יומי ב-Make</b><span>הפעלת התהליך פעם ביום</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>איסוף משרות</b><span>איסוף משרות ממערכות גיוס ולשוניות קריירה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>זיהוי כפילויות</b><span>סינון משרות לפי שם חברה ושם משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="nd db"><b>עדכון בסיס נתונים</b><span>שמירת המשרות המעודכנות במערכת</span></div></div>
 <p class="dh">שלב ב׳: המשתמש</p>
 <div class="frow"><div class="nd "><b>חיפוש משרות חדש</b><span>טריגר: כניסה לאפליקציה ולחיצה על חיפוש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd "><b>הצגת משרות</b><span>הצגה לפי פרופיל המשתמש</span></div><i class="ar" aria-hidden="true">←</i><div class="nd pick"><b>פעולת משתמש</b><span>בחירת פעולה לכל משרה</span></div><i class="ar" aria-hidden="true">←</i><div class="split"><div class="nd "><b>שליחת קורות חיים</b><span>התאמת קורות חיים ושליחה למשרה</span></div><div class="nd "><b>עדכון סטטוס</b><span>הוגשה, ראיון, נדחה או התקבל</span></div></div></div></div><figcaption class="tx"><h3>תרשים התהליך החדש</h3><p>איסוף יומי מאחורי הקלעים, ופעולות המשתמש באפליקציה.</p></figcaption></figure>
     <figure class="shot pair arch"><div class="view"><div class="doc"><div class="tools4">
 <div class="tl t1"><b>Base44</b><em>ממשק</em><span>הרשמה, מסך בית וחיפוש, ניהול קורות חיים, ניהול משרות ותצוגה</span></div>
 <div class="tl t2"><b>Make</b><em>לוגיקה</em><span>שלושה תרחישי אוטומציה בתזמון יומי</span></div>
-<div class="tl t3"><b>OpenAI</b><em>מודל שפה</em><span>דליית מילות מפתח מכל משרה</span></div>
 <div class="tl t4"><b>Supabase</b><em>טבלאות נתונים</em><span>משתמשים, חברות, משרות, מעקב שליחות, גרסאות קורות חיים</span></div></div>
 <p class="dn">שלושת התרחישים ב-Make כותבים ל-Supabase. Base44 מחובר ל-Supabase וקורא משם כדי להציג את התצוגה למשתמש. לחיצה על "חיפוש משרות חדש" קוראת מ-Supabase בלבד.</p>
 <p class="dh">תרחישי Make</p>
 <div class="dt"><table><thead><tr><th>תרחיש</th><th>טריגר</th><th>תוצר</th></tr></thead><tbody>
 <tr><td>1. איסוף משרות</td><td>תזמון יומי</td><td>משרות בישראל מרשימת החברות, ממערכות גיוס ומלשוניות Career.</td></tr>
-<tr><td>2. מילות מפתח וכפילויות</td><td>סיום תרחיש 1</td><td>מילות מפתח לכל משרה (OpenAI), ללא כפילויות. שמירה ועדכון בבסיס הנתונים, וסימון משרות שנעלמו כ"לא פעילות".</td></tr>
+<tr><td>2. כפילויות</td><td>סיום תרחיש 1</td><td>משרות ללא כפילויות. שמירה ועדכון בבסיס הנתונים, וסימון משרות שנעלמו כ"לא פעילות".</td></tr>
 <tr><td>3. התרעה על תקלה</td><td>כישלון של תרחיש 1 או 2</td><td>ניסיון חוזר, והתרעה אם התקלה חוזרת יותר מיום אחד.</td></tr></tbody></table></div>
 <p class="dh">טבלאות Supabase</p>
 <div class="dt"><table><thead><tr><th>טבלה</th><th>שדות עיקריים</th></tr></thead><tbody>
 <tr><td>משתמשים</td><td>פרטים אישיים, מדינה, עיר, רדיוס (ק"מ), מילות מפתח.</td></tr>
 <tr><td>חברות</td><td>שם החברה, מערכת גיוס, מזהה או כתובת לשונית Career, נגישה לסריקה (כן/לא).</td></tr>
-<tr><td>משרות</td><td>שם החברה, שם התפקיד, מיקום, קישור, מקור, תאריך איסוף, מילות מפתח (AI), פעילה (כן/לא).</td></tr>
+<tr><td>משרות</td><td>שם החברה, שם התפקיד, מיקום, קישור, מקור, תאריך איסוף, פעילה (כן/לא).</td></tr>
 <tr><td>מעקב שליחות</td><td>משתמש, משרה, הוצגה למשתמש (כן/לא), עדיפות, סטטוס, גרסת קו"ח, תאריך פנייה, יעד, יעד למה?, שכר שהתבקש / שהוצע.</td></tr>
-<tr><td>גרסאות קורות חיים</td><td>משתמש, שם גרסה, קובץ, תאריך העלאה.</td></tr></tbody></table></div></div></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>ארבעה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
+<tr><td>גרסאות קורות חיים</td><td>משתמש, שם גרסה, קובץ, תאריך העלאה.</td></tr></tbody></table></div></div></div><figcaption class="tx"><h3>הארכיטקטורה במסמך האפיון</h3><p>שלושה כלים, שלושה תרחישים וחמש טבלאות נתונים.</p></figcaption></figure>
     <figure class="shot pair wideimg"><div class="im"><img src="media/prompt-library.png" alt="ספריית הפרומפטים ב-Notion: טבלה עם שם, קטגוריה, למה נועדה והטקסט המלא" loading="lazy"></div><figcaption class="tx"><h3>ספריית ההנחיות</h3><p>הנחיות עם משתנים ב-Notion, ושני סוכנים שעזרו בכתיבה ובבקרה. ההנחיות עצמן מופיעות <a href="#prompts">בעמוד הנספחים</a>.</p></figcaption></figure>
     <figure class="shot pair wideimg"><div class="im"><img src="media/signup.webp" alt="מסך יצירת חשבון באפליקציה: הרשמה עם Google או עם שם, מייל וסיסמה" loading="lazy"></div><figcaption class="tx"><h3>דף ההרשמה</h3><p>לכניסה לאפליקציה יש להרשם.</p></figcaption></figure>
-    <figure class="shot pair wideimg"><div class="im"><img src="media/make-job-collection.jpg" alt="צילום מסך של תרחיש איסוף המשרות ב-Make: תחילת ריצה, לולאה על קטגוריות BI, AI וניתוח נתונים, ו-Router שמפצל לשלושה מסלולים. שני מסלולים שולפים עמודות של משרות ומזהי משרות ושומרים אותם ב-Supabase עם בדיקה אם יש עמוד הבא, והמסלול השלישי ממתין לכל הקטגוריות ומסכם את הריצה" loading="lazy"></div><figcaption class="tx"><h3>איסוף משרות ע"י אוטומציית Make</h3><p>סינון כפילויות, דליית מילות מפתח, מחיקת משרות לא רלוונטיות, נבנה בעזרת Claude Code.</p></figcaption></figure>
+    <figure class="shot pair wideimg"><div class="im"><img src="media/make-job-collection.jpg" alt="צילום מסך של תרחיש איסוף המשרות ב-Make: תחילת ריצה, לולאה על קטגוריות BI, AI וניתוח נתונים, ו-Router שמפצל לשלושה מסלולים. שני מסלולים שולפים עמודות של משרות ומזהי משרות ושומרים אותם ב-Supabase עם בדיקה אם יש עמוד הבא, והמסלול השלישי ממתין לכל הקטגוריות ומסכם את הריצה" loading="lazy"></div><figcaption class="tx"><h3>איסוף משרות ע"י אוטומציית Make</h3><p>סינון כפילויות, מחיקת משרות לא רלוונטיות, נבנה בעזרת Claude Code.</p></figcaption></figure>
     <figure class="shot pair wideimg"><div class="im"><img src="media/jobs-management.png" alt="מסך ניהול המשרות באפליקציה: סינון לפי סטטוס, רישום ידני של משרה, וטבלה עם תפקיד, חברה, סטטוס, קישור ועריכה" loading="lazy"></div><figcaption class="tx"><h3>מסך ניהול המשרות</h3><p>סינון לפי סטטוס, קישור למשרה, חיפוש, שיוך קורות חיים למשרה, עדכון פנימי של הערות ותאריך פניה.</p></figcaption></figure>
     <figure class="shot pair vid"><div class="im"><video controls preload="metadata" poster="media/promo-poster.jpg" playsinline aria-label="הסרטון השיווקי"><source src="media/promo.mp4" type="video/mp4">הדפדפן שלכם אינו תומך בנגן וידאו.</video></div><figcaption class="tx"><h3>הזהות והסרטון</h3><p>שם, סמל, תמונת שיתוף, וסרטון תדמית של חצי דקה עם קריינות בעברית.</p></figcaption></figure>
     <figure class="shot pair wideimg landing"><div class="im"><img src="media/landing-page.png" alt="דף הנחיתה של שלחתי: כותרת, כפתור לקבלת עדכון על האפליקציה, תצוגת מסך ניהול משרות בטלפון וחלון צ׳אט" loading="lazy"></div><figcaption class="tx"><h3>דף הנחיתה</h3><p>דף נחיתה שיווקי, להצגת האפליקציה, איסוף לידים ומענה על שאלות דרך בוט.</p></figcaption></figure>
@@ -501,7 +501,7 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
   <div class="trio">
     <div><h3>נגישות</h3><p>הדף נכתב בעברית מימין לשמאל, עם תפריט נגישות: גודל טקסט, ניגודיות גבוהה, ריווח והדגשת מיקוד. לכל תמונה יש טקסט חלופי.</p></div>
     <div><h3>פרטיות</h3><p>ההתחברות לאפליקציה היא עם מייל וסיסמה או עם חשבון Google, ואפשר לשמור את פרטי ההתחברות אוטומטית. נתוני המסכים כאן הם נתוני הדגמה, ורשימות עם כתובות מייל לא מפורסמות באתר.</p></div>
-    <div><h3>שקיפות</h3><p>ה-AI דולה מילות מפתח בלבד. המשתמש הוא שמחליט מה רלוונטי ואיזה קובץ קורות חיים לשלוח.</p></div>
+    <div><h3>שקיפות</h3><p>המשתמש הוא שמחליט מה רלוונטי ואיזה קובץ קורות חיים לשלוח.</p></div>
   </div>
 </div></div></section>
 
@@ -514,7 +514,7 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
     <a class="btn" href="https://datastudio.google.com/s/l-sj3e2-X3E" target="_blank" rel="noopener">הדוח</a>
   </div>
   <h3 class="sub">מה הייתי משנה</h3>
-  <p class="todo">הפסקה הזו תיכתב כאן.</p>
+  <p>בהמשך הייתי מוסיפה מאגרי מידע ו-API לאיסוף ולשמירה של משרות. כרגע נשמרות רק משרות בתחומי AI,‏ BI ו-Data, ובעתיד יישמרו גם סוגי משרות נוספים. בנוסף, הייתי מאפשרת להשתמש באפליקציה גם באנגלית.</p>
 </div></div></section>
 
 <!-- נספחים -->
@@ -552,17 +552,17 @@ dialog.lb .box>.doc{width:min(90vw,60rem);border:0;border-radius:10px}
   <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא"></div>
   <div id="flist" aria-live="polite"></div>
 
-  <h3 class="sub" id="files">מסמכים להורדה</h3>
+  <h3 class="sub" id="files">מסמכי הפרויקט</h3>
   <div class="dls">
-    <a class="dl" href="files/stage1-spec.pptx" download><span class="ext">PPTX</span><span><b>שלב 1 · מסמך אפיון</b><small>עוזר אוטומטי בחיפוש עבודה</small></span></a>
-    <a class="dl" href="files/stage2-tools.xlsx" download><span class="ext">XLSX</span><span><b>שלב 2 · בחירת כלים</b><small>כלי ונימוק לכל תהליך</small></span></a>
-    <a class="dl" href="files/stage3-email.docx" download><span class="ext">DOCX</span><span><b>שלב 3 · מייל ללקוח</b><small>המסר השיווקי</small></span></a>
-    <a class="dl" href="files/stage4-smart-assistant.pptx" download><span class="ext">PPTX</span><span><b>שלב 4 · עוזר חכם</b><small>מצגת הפרויקט</small></span></a>
-    <a class="dl" href="files/marketing-deck.pptx" download><span class="ext">PPTX</span><span><b>מצגת שיווקית</b><small>חיפוש עבודה, עם סדר</small></span></a>
-    <a class="dl" href="files/prompt-library.xlsx" download><span class="ext">XLSX</span><span><b>ספריית הנחיות</b><small>תשע הנחיות ומה תוקן</small></span></a>
-    <a class="dl" href="files/user-guide-faq.md" download><span class="ext">MD</span><span><b>שאלות ותשובות</b><small>מדריך למשתמש</small></span></a>
-    <a class="dl" href="files/טבלת נתונים - דף הנחיתה.pptx" download><span class="ext">PPTX</span><span><b>טבלת הנתונים הנשמרים</b><small>דף הנחיתה: מה נשמר, איפה ומי ניגש</small></span></a>
-    <a class="dl" href="files/מסמך פרטיות - דף הנחיתה.pptx" download><span class="ext">PPTX</span><span><b>מסמך פרטיות</b><small>דף הנחיתה: איזה מידע נאסף ומה נעשה בו</small></span></a>
+    <a class="dl" href="files/stage1-spec.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>שלב 1 · מסמך אפיון</b><small>עוזר אוטומטי בחיפוש עבודה</small></span></a>
+    <a class="dl" href="files/stage2-tools.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>שלב 2 · בחירת כלים</b><small>כלי ונימוק לכל תהליך</small></span></a>
+    <a class="dl" href="files/stage3-email.html" target="_blank" rel="noopener"><span class="ext">דף</span><span><b>שלב 3 · מייל ללקוח</b><small>המסר השיווקי</small></span></a>
+    <a class="dl" href="files/stage4-smart-assistant.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>שלב 4 · עוזר חכם</b><small>מצגת הפרויקט</small></span></a>
+    <a class="dl" href="files/marketing-deck.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>מצגת שיווקית</b><small>חיפוש עבודה, עם סדר</small></span></a>
+    <a class="dl" href="files/prompt-library.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>ספריית הנחיות</b><small>תשע הנחיות ומה תוקן</small></span></a>
+    <a class="dl" href="files/user-guide-faq.html" target="_blank" rel="noopener"><span class="ext">דף</span><span><b>שאלות ותשובות</b><small>מדריך למשתמש</small></span></a>
+    <a class="dl" href="files/טבלת נתונים - דף הנחיתה.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>טבלת הנתונים הנשמרים</b><small>דף הנחיתה: מה נשמר, איפה ומי ניגש</small></span></a>
+    <a class="dl" href="files/מסמך פרטיות - דף הנחיתה.pdf" target="_blank" rel="noopener"><span class="ext">PDF</span><span><b>מסמך פרטיות</b><small>דף הנחיתה: איזה מידע נאסף ומה נעשה בו</small></span></a>
   </div>
 </div></div></section>
 
